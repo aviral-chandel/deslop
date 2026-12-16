@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "renderers": {
+    "specimen": {
+      "serif-caps": "The name in spaced serif capitals, like letters engraved in brass",
+      "sans-lower": "The name in small lowercase sans-serif with wide empty space around it",
+      "condensed-bold": "The name in tall, heavy, narrow capitals that fill the whole box",
+      "hand": "The name in uneven marker-pen handwriting"
+    },
+    "swatch": {
+      "kraft": "Matte mid-brown, like parcel paper or plain leather",
+      "black-gold": "Deep glossy black crossed by one thin gold line",
+      "newsprint": "Off-white covered in tiny grey columns of text lines",
+      "confetti": "A busy repeat of small shapes in several bright colours"
+    },
+    "wire": {
+      "collage": "Boxes overlapping at slight angles, like things pinned to a board",
+      "single": "One small box in the middle of a lot of empty space",
+      "big-small": "One large box filling most of the frame, with one thin line under it",
+      "columns": "Three narrow columns of thin lines, packed edge to edge"
+    },
+    "words": {
+      "line": "No picture: the label alone, as one short line of text"
+    },
+    "motion": {
+      "none": "A small card that is simply there, with nothing moving",
+      "fade": "A small card that fades in softly",
+      "slide-stagger": "Three lines that slide up into place one after another",
+      "spring": "A small card that bounces into place and settles",
+      "scroll-linked": "A short strip that scrolls by itself while shapes in it move at different speeds",
+      "hover-detail": "A small card that grows a little and shows a caption while the pointer is over it",
+      "page-transition": "One page sliding away as the next one slides in",
+      "cinematic-intro": "A short title scene that plays before the card appears"
+    }
+  },
+  "questions": [
+    {"id": "door", "kind": "specimen",
+     "prompt": "Your name goes on an office door. Which plate do you pick?",
+     "prompt_business": "The company name goes on the front door. Which plate do you pick?",
+     "options": [
+      {"id": "engraved", "label": "Wide capital letters, well spaced", "render": {"specimen": "serif-caps"}, "scores": {"formality": 2, "tradition": -1, "ornament": 1}},
+      {"id": "tape", "label": "Written by hand with a marker", "render": {"specimen": "hand"}, "scores": {"formality": -2, "warmth": 1}},
+      {"id": "small", "label": "Small lowercase letters, nothing else", "render": {"specimen": "sans-lower"}, "scores": {"ornament": -2, "density": -1}},
+      {"id": "poster", "label": "Tall bold letters that fill the plate", "render": {"specimen": "condensed-bold"}, "scores": {"energy": 2, "ornament": 1}}]},
+
+    {"id": "room", "kind": "words",
+     "prompt": "You get a room to work in for a year. Which one?",
+     "prompt_business": "The team gets a room to work in for a year. Which one?",
+     "options": [
+      {"id": "library", "label": "A library with shelves up to the ceiling", "render": {"words": "line"}, "scores": {"density": 2, "energy": -2, "tradition": -1}},
+      {"id": "cafe", "label": "A corner table in a busy café", "render": {"words": "line"}, "scores": {"energy": 2, "formality": -1}},
+      {"id": "studio", "label": "A white room with one long table", "render": {"words": "line"}, "scores": {"ornament": -2, "density": -2, "warmth": -1}},
+      {"id": "workshop", "label": "A workshop full of half-made things", "render": {"words": "line"}, "scores": {"tradition": 2, "density": 1, "warmth": 1}}]},
+
+    {"id": "wrap", "kind": "swatch",
+     "prompt": "You are wrapping a present for a friend. Which paper?",
+     "prompt_business": "You are wrapping a thank-you gift for a client. Which paper?",
+     "options": [
+      {"id": "kraft", "label": "Brown paper and string", "render": {"swatch": "kraft"}, "scores": {"warmth": 1, "ornament": -1, "tradition": -1}},
+      {"id": "black", "label": "Glossy black with a thin gold ribbon", "render": {"swatch": "black-gold"}, "scores": {"formality": 2, "ornament": 1, "warmth": -1}},
+      {"id": "news", "label": "Pages from yesterday's newspaper", "render": {"swatch": "newsprint"}, "scores": {"formality": -1, "density": 2, "tradition": 1}},
+      {"id": "bright", "label": "Bright paper with a busy pattern", "render": {"swatch": "confetti"}, "scores": {"energy": 2, "ornament": 2, "warmth": 1}}]},
+
+    {"id": "notebook", "kind": "words",
+     "prompt": "You find an old notebook in a drawer. Which page makes you keep reading?",
+     "options": [
+      {"id": "lists", "label": "Neat lists, every box ticked", "render": {"words": "line"}, "scores": {"formality": 1, "energy": -1, "density": 1}},
+      {"id": "sketches", "label": "Sketches and arrows everywhere", "render": {"words": "line"}, "scores": {"energy": 1, "tradition": 1, "density": 1}},
+      {"id": "sentence", "label": "One sentence in the middle of the page", "render": {"words": "line"}, "scores": {"density": -2, "energy": -1, "tradition": 1}},
+      {"id": "stubs", "label": "Ticket stubs and photos glued in", "render": {"words": "line"}, "scores": {"warmth": 2, "ornament": 1, "formality": -1}}]},
+
+    {"id": "overhear", "kind": "words",
+     "prompt": "Someone tells a friend about you. Which line would you like to overhear?",
+     "prompt_business": "A customer tells a friend about the company. Which line would you like to overhear?",
+     "options": [
+      {"id": "reliable", "label": "Careful, reliable, always on time", "render": {"words": "line"}, "scores": {"formality": 2, "energy": -1}},
+      {"id": "like", "label": "You will like them, everyone does", "render": {"words": "line"}, "scores": {"warmth": 2, "formality": -1}},
+      {"id": "nobody", "label": "They try things nobody else would", "render": {"words": "line"}, "scores": {"tradition": 2, "energy": 1}},
+      {"id": "nofuss", "label": "No fuss, they just do it well", "render": {"words": "line"}, "scores": {"ornament": -2, "energy": -1, "warmth": -1}}]},
+
+    {"id": "poster", "kind": "words",
+     "prompt": "You can hang one poster at home. Which one?",
+     "prompt_business": "One poster goes up where visitors wait. Which one?",
+     "options": [
+      {"id": "word", "label": "One huge word, black on white", "render": {"words": "line"}, "scores": {"energy": 2, "ornament": -1, "density": -1}},
+      {"id": "gig", "label": "A gig poster crammed with band names", "render": {"words": "line"}, "scores": {"density": 2, "energy": 1, "tradition": -1}},
+      {"id": "film", "label": "An old film poster with elegant lettering", "render": {"words": "line"}, "scores": {"tradition": -2, "ornament": 2, "energy": 1}},
+      {"id": "poem", "label": "A short poem, typed and framed", "render": {"words": "line"}, "scores": {"density": -2, "ornament": -1, "warmth": -1}}]},
+
+    {"id": "shop", "kind": "words",
+     "prompt": "Four shops on one street. Which do you walk into?",
+     "options": [
+      {"id": "wood", "label": "Dark wood and brass, very quiet", "render": {"words": "line"}, "scores": {"tradition": -2, "formality": 1, "energy": -2}},
+      {"id": "concrete", "label": "Bare concrete, one thing in the window", "render": {"words": "line"}, "scores": {"ornament": -2, "warmth": -2, "tradition": 1}},
+      {"id": "colours", "label": "Painted in three loud colours", "render": {"words": "line"}, "scores": {"energy": 2, "tradition": 1, "ornament": 1}},
+      {"id": "awning", "label": "A striped awning and a chalkboard outside", "render": {"words": "line"}, "scores": {"warmth": 1, "formality": -1, "ornament": 1}}]},
+
+    {"id": "bag", "kind": "words",
+     "prompt": "You need one bag for every day. Which one?",
+     "prompt_business": "The company is having bags made with its name on. Which kind?",
+     "options": [
+      {"id": "satchel", "label": "A leather satchel that lasts for years", "render": {"words": "line"}, "scores": {"tradition": -2, "formality": 1, "warmth": 1}},
+      {"id": "badges", "label": "A canvas tote covered in badges", "render": {"words": "line"}, "scores": {"ornament": 2, "formality": -2, "energy": 1}},
+      {"id": "backpack", "label": "A grey backpack with lots of pockets", "render": {"words": "line"}, "scores": {"warmth": -1, "tradition": 1, "density": 1}},
+      {"id": "basket", "label": "A straw basket from a market stall", "render": {"words": "line"}, "scores": {"warmth": 1, "tradition": -1, "formality": -1}}]},
+
+    {"id": "meet", "kind": "words",
+     "prompt": "A friend picks where to meet. Which do you hope for?",
+     "prompt_business": "You are meeting a new client. Where would you like it to be?",
+     "options": [
+      {"id": "lobby", "label": "A hotel lobby with deep armchairs", "render": {"words": "line"}, "scores": {"formality": 2, "warmth": 1, "ornament": 1}},
+      {"id": "market", "label": "A loud street market with food stalls", "render": {"words": "line"}, "scores": {"energy": 2, "density": 2, "formality": -2}},
+      {"id": "park", "label": "A bench in a quiet park", "render": {"words": "line"}, "scores": {"energy": -2, "density": -2, "formality": -1}},
+      {"id": "new", "label": "A place that opened last week", "render": {"words": "line"}, "scores": {"tradition": 2, "energy": 1, "warmth": -1}}]},
+
+    {"id": "invite", "kind": "words",
+     "prompt": "You are inviting people to a party. Which invitation?",
+     "prompt_business": "You are inviting people to a launch. Which invitation?",
+     "options": [
+      {"id": "card", "label": "Thick card with fine printed lettering", "render": {"words": "line"}, "scores": {"formality": 2, "ornament": 1, "density": -1}},
+      {"id": "chat", "label": "A message in the group chat", "render": {"words": "line"}, "scores": {"formality": -2, "warmth": -1, "energy": 1}},
+      {"id": "note", "label": "A handwritten note to each person", "render": {"words": "line"}, "scores": {"warmth": 2, "tradition": -1, "energy": -1}},
+      {"id": "zine", "label": "A folded zine with a map and a playlist", "render": {"words": "line"}, "scores": {"tradition": 2, "density": 2, "warmth": 1}}]},
+
+    {"id": "dinner", "kind": "words",
+     "prompt": "Friends are coming for dinner. How is the table set?",
+     "prompt_business": "You are hosting clients for dinner. How is the table set?",
+     "options": [
+      {"id": "matched", "label": "A white cloth and matching plates", "render": {"words": "line"}, "scores": {"formality": 2, "tradition": -1, "warmth": -1}},
+      {"id": "middle", "label": "Big dishes in the middle, everyone reaches", "render": {"words": "line"}, "scores": {"warmth": 2, "formality": -2, "density": 1}},
+      {"id": "mismatched", "label": "Mismatched plates from flea markets", "render": {"words": "line"}, "scores": {"ornament": 2, "formality": -1, "tradition": -1}},
+      {"id": "candle", "label": "Bare wood, one candle, not much else", "render": {"words": "line"}, "scores": {"ornament": -2, "density": -2, "energy": -2}}]},
+
+    {"id": "weekend", "kind": "words",
+     "prompt": "You have a free weekend away. Where do you go?",
+     "prompt_business": "The team gets a weekend away together. Where?",
+     "options": [
+      {"id": "city", "label": "A city hotel with a good restaurant", "render": {"words": "line"}, "scores": {"formality": 2, "energy": 1, "warmth": -1}},
+      {"id": "cabin", "label": "A cabin with no phone signal", "render": {"words": "line"}, "scores": {"energy": -2, "density": -2, "warmth": 1}},
+      {"id": "festival", "label": "A music festival", "render": {"words": "line"}, "scores": {"energy": 2, "formality": -2, "tradition": 1}},
+      {"id": "oldtown", "label": "An old town with narrow streets", "render": {"words": "line"}, "scores": {"tradition": -2, "density": 1, "ornament": 1}}]},
+
+    {"id": "books", "kind": "words",
+     "prompt": "Four books on a table. Which do you pick up first?",
+     "options": [
+      {"id": "cloth", "label": "Cloth cover, gold title on the spine", "render": {"words": "line"}, "scores": {"tradition": -2, "ornament": 1, "formality": 1}},
+      {"id": "grey", "label": "Plain grey cover, small title", "render": {"words": "line"}, "scores": {"ornament": -2, "warmth": -1, "density": -1}},
+      {"id": "full", "label": "Every inch of the cover in words and pictures", "render": {"words": "line"}, "scores": {"density": 2, "energy": 1, "tradition": 1}},
+      {"id": "battered", "label": "A battered paperback with a hand-drawn title", "render": {"words": "line"}, "scores": {"warmth": 1, "formality": -2}}]},
+
+    {"id": "chair", "kind": "words",
+     "prompt": "You are choosing a chair to read in. Which one?",
+     "prompt_business": "You are choosing a chair for the waiting area. Which one?",
+     "options": [
+      {"id": "armchair", "label": "A leather armchair with brass studs", "render": {"words": "line"}, "scores": {"tradition": -2, "ornament": 2, "warmth": 1}},
+      {"id": "beanbag", "label": "A big beanbag", "render": {"words": "line"}, "scores": {"formality": -2, "energy": -1}},
+      {"id": "stool", "label": "A plain wooden stool", "render": {"words": "line"}, "scores": {"ornament": -2, "density": -1, "energy": -1}},
+      {"id": "sculpture", "label": "An odd sculptural chair from a design fair", "render": {"words": "line"}, "scores": {"tradition": 2, "ornament": 1, "formality": 1}}]},
+
+    {"id": "magazine", "kind": "wire",
+     "prompt": "You flick through a magazine. Which page makes you stop?",
+     "options": [
+      {"id": "photo", "label": "One big photo and a short caption", "render": {"wire": "big-small"}, "scores": {"energy": 1, "formality": 1}},
+      {"id": "columns", "label": "Three tidy columns of small text", "render": {"wire": "columns"}, "scores": {"density": 2, "formality": 1, "ornament": -1}},
+      {"id": "overlap", "label": "Photos and words overlapping", "render": {"wire": "collage"}, "scores": {"tradition": 2, "ornament": 1, "density": 1}},
+      {"id": "space", "label": "A small picture with lots of space around it", "render": {"wire": "single"}, "scores": {"density": -2, "ornament": -1, "warmth": -1}}]},
+
+    {"id": "arrival", "kind": "motion", "always": true,
+     "prompt": "The same page, arriving four ways. Which feels right?",
+     "options": [
+      {"id": "there", "label": "It is simply there", "render": {"motion": "none"}, "scores": {"appetite": 0}},
+      {"id": "settle", "label": "It settles in softly", "render": {"motion": "fade"}, "scores": {"appetite": 1}},
+      {"id": "sequence", "label": "The pieces come in one after another", "render": {"motion": "slide-stagger"}, "scores": {"appetite": 2}},
+      {"id": "entrance", "label": "It makes an entrance", "render": {"motion": "cinematic-intro"}, "scores": {"appetite": 3}}]},
+
+    {"id": "switch-off", "kind": "motion", "dislike": true,
+     "prompt": "One of these is on your site and you may switch one off. Which goes?",
+     "options": [
+      {"id": "follow", "label": "Things that react to the pointer", "render": {"motion": "hover-detail"}, "scores": {}},
+      {"id": "scroll", "label": "Things that move as you scroll", "render": {"motion": "scroll-linked"}, "scores": {}},
+      {"id": "bounce", "label": "Things that bounce", "render": {"motion": "spring"}, "scores": {}},
+      {"id": "none", "words_only": true, "label": "None, keep them all", "render": {"motion": "none"}, "scores": {"appetite": 3}}]},
+
+    {"id": "gallery", "kind": "motion", "words_only": true,
+     "prompt": "You point at a photo in a gallery. What should it do?",
+     "options": [
+      {"id": "still", "label": "Nothing, it stays as it is", "render": {"motion": "none"}, "scores": {"appetite": 0}},
+      {"id": "caption", "label": "A caption fades in", "render": {"motion": "fade"}, "scores": {"appetite": 1}},
+      {"id": "grow", "label": "It grows a little and shows more", "render": {"motion": "hover-detail"}, "scores": {"appetite": 2}},
+      {"id": "wobble", "label": "It jumps up and wobbles back", "render": {"motion": "spring"}, "scores": {"appetite": 3}}]},
+
+    {"id": "next-page", "kind": "motion", "words_only": true,
+     "prompt": "You click through to the next page. What happens in between?",
+     "options": [
+      {"id": "cut", "label": "A straight cut", "render": {"motion": "none"}, "scores": {"appetite": 0}},
+      {"id": "crossfade", "label": "A quick cross-fade", "render": {"motion": "fade"}, "scores": {"appetite": 1}},
+      {"id": "slide", "label": "The new page slides over the old one", "render": {"motion": "page-transition"}, "scores": {"appetite": 2}},
+      {"id": "scene", "label": "A short title scene first", "render": {"motion": "cinematic-intro"}, "scores": {"appetite": 3}}]},
+
+    {"id": "long-page", "kind": "motion", "words_only": true,
+     "prompt": "You scroll down a long page. What should happen?",
+     "options": [
+      {"id": "still", "label": "Only the page moves", "render": {"motion": "none"}, "scores": {"appetite": 0}},
+      {"id": "fade-in", "label": "Each part fades in as it arrives", "render": {"motion": "fade"}, "scores": {"appetite": 1}},
+      {"id": "one-by-one", "label": "Parts slide up one after another", "render": {"motion": "slide-stagger"}, "scores": {"appetite": 2}},
+      {"id": "depth", "label": "Pictures move at their own speed", "render": {"motion": "scroll-linked"}, "scores": {"appetite": 3}}]}
+  ]
+}

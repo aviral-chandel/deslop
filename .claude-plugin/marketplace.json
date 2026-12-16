@@ -1,0 +1,17 @@
+{
+  "name": "deslop",
+  "description": "The deslop skill for Claude Code.",
+  "version": "1.0.0",
+  "owner": {
+    "name": "Aviral Chandel"
+  },
+  "plugins": [
+    {
+      "name": "deslop",
+      "source": "./",
+      "description": "Audits a website for the marks that make it look AI-built, asks you a short taste quiz, then rebuilds the look and the words around you.",
+      "version": "1.0.0",
+      "category": "design"
+    }
+  ]
+}

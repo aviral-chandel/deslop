@@ -1,0 +1,571 @@
+{
+ "sources": [
+  {
+   "id": "pinterest",
+   "name": "Pinterest",
+   "search_url": "https://www.pinterest.com/search/pins/?q={q}",
+   "adds": [
+    "web",
+    "print",
+    "style"
+   ],
+   "needs_login": true,
+   "claude_routes": [],
+   "kind": "mixed",
+   "weight": 1.5
+  },
+  {
+   "id": "dribbble",
+   "name": "Dribbble",
+   "search_url": "https://dribbble.com/search/{q}",
+   "adds": [
+    "web",
+    "print",
+    "style"
+   ],
+   "needs_login": false,
+   "claude_routes": [
+    "search"
+   ],
+   "kind": "mixed",
+   "weight": 1.5
+  },
+  {
+   "id": "behance",
+   "name": "Behance",
+   "search_url": "https://www.behance.net/search/projects/{q}",
+   "adds": [
+    "web",
+    "print",
+    "style"
+   ],
+   "needs_login": false,
+   "claude_routes": [
+    "search"
+   ],
+   "kind": "mixed",
+   "weight": 1.5
+  },
+  {
+   "id": "arena",
+   "name": "Are.na",
+   "search_url": "https://www.are.na/search/{q}",
+   "adds": [
+    "print",
+    "style"
+   ],
+   "needs_login": false,
+   "claude_routes": [],
+   "kind": "mixed",
+   "weight": 1.0
+  },
+  {
+   "id": "fontsinuse",
+   "name": "Fonts In Use",
+   "search_url": "https://fontsinuse.com/search?terms={q}",
+   "adds": [
+    "print"
+   ],
+   "needs_login": false,
+   "claude_routes": [
+    "search"
+   ],
+   "kind": "type",
+   "weight": 1.0
+  },
+  {
+   "id": "itsnicethat",
+   "name": "It's Nice That",
+   "search_url": "https://www.itsnicethat.com/search?terms={q}",
+   "adds": [
+    "print",
+    "style"
+   ],
+   "needs_login": false,
+   "claude_routes": [
+    "search"
+   ],
+   "kind": "print",
+   "weight": 1.0
+  },
+  {
+   "id": "brandidentity",
+   "name": "The Brand Identity",
+   "search_url": "https://the-brandidentity.com/search?q={q}",
+   "adds": [
+    "print"
+   ],
+   "needs_login": false,
+   "claude_routes": [],
+   "kind": "print",
+   "weight": 1.0
+  },
+  {
+   "id": "siteinspire",
+   "name": "Siteinspire",
+   "search_url": "https://www.siteinspire.com/search?query={q}",
+   "adds": [],
+   "needs_login": false,
+   "claude_routes": [],
+   "kind": "web",
+   "weight": 1.0
+  },
+  {
+   "id": "awwwards",
+   "name": "Awwwards",
+   "search_url": "https://www.awwwards.com/websites/?text={q}",
+   "adds": [],
+   "needs_login": false,
+   "claude_routes": [],
+   "kind": "web",
+   "weight": 0.7
+  }
+ ],
+ "browse": [
+  {
+   "id": "minimalgallery",
+   "name": "Minimal Gallery",
+   "url": "https://minimal.gallery/",
+   "what": "simple websites, picked by hand"
+  },
+  {
+   "id": "httpster",
+   "name": "Httpster",
+   "url": "https://httpster.net/",
+   "what": "websites with a character of their own"
+  },
+  {
+   "id": "typewolf",
+   "name": "Typewolf",
+   "url": "https://www.typewolf.com/site-of-the-day",
+   "what": "websites chosen for their lettering"
+  },
+  {
+   "id": "landbook",
+   "name": "Land-book",
+   "url": "https://land-book.com/",
+   "what": "a large collection of home pages"
+  }
+ ],
+ "quality_tags": [
+  {
+   "text": "editorial",
+   "traits": {
+    "formality": 1,
+    "tradition": -1
+   }
+  },
+  {
+   "text": "typographic",
+   "traits": {
+    "ornament": -1,
+    "formality": 1
+   }
+  },
+  {
+   "text": "letterpress",
+   "traits": {
+    "tradition": -2,
+    "warmth": 1
+   }
+  },
+  {
+   "text": "specimen",
+   "traits": {
+    "formality": 1,
+    "ornament": -1
+   }
+  },
+  {
+   "text": "wayfinding",
+   "traits": {
+    "formality": 1,
+    "density": 1
+   }
+  },
+  {
+   "text": "archive",
+   "traits": {
+    "tradition": -1,
+    "density": 1
+   }
+  },
+  {
+   "text": "monograph",
+   "traits": {
+    "formality": 2,
+    "density": -1
+   }
+  },
+  {
+   "text": "swiss grid",
+   "traits": {
+    "formality": 1,
+    "ornament": -2
+   }
+  },
+  {
+   "text": "minimal",
+   "traits": {
+    "ornament": -2,
+    "density": -2
+   }
+  },
+  {
+   "text": "brutalist",
+   "traits": {
+    "tradition": 2,
+    "ornament": -1
+   }
+  },
+  {
+   "text": "maximalist",
+   "traits": {
+    "ornament": 2,
+    "density": 2
+   }
+  },
+  {
+   "text": "playful",
+   "traits": {
+    "energy": 2,
+    "formality": -2
+   }
+  },
+  {
+   "text": "hand drawn",
+   "traits": {
+    "warmth": 2,
+    "formality": -1
+   }
+  },
+  {
+   "text": "illustrated",
+   "traits": {
+    "warmth": 1,
+    "ornament": 1
+   }
+  },
+  {
+   "text": "collage",
+   "traits": {
+    "density": 1,
+    "tradition": 2
+   }
+  },
+  {
+   "text": "risograph",
+   "traits": {
+    "warmth": 1,
+    "tradition": 1
+   }
+  },
+  {
+   "text": "engraved",
+   "traits": {
+    "tradition": -2,
+    "ornament": 1
+   }
+  },
+  {
+   "text": "vintage",
+   "traits": {
+    "tradition": -2,
+    "warmth": 1
+   }
+  },
+  {
+   "text": "modernist",
+   "traits": {
+    "tradition": -1,
+    "ornament": -1
+   }
+  },
+  {
+   "text": "bold type",
+   "traits": {
+    "energy": 2,
+    "density": -1
+   }
+  },
+  {
+   "text": "oversized type",
+   "traits": {
+    "energy": 1,
+    "density": -1
+   }
+  },
+  {
+   "text": "serif",
+   "traits": {
+    "tradition": -1,
+    "formality": 1
+   }
+  },
+  {
+   "text": "grotesque",
+   "traits": {
+    "formality": 1,
+    "tradition": 1
+   }
+  },
+  {
+   "text": "monospace",
+   "traits": {
+    "tradition": 2,
+    "warmth": -1
+   }
+  },
+  {
+   "text": "calligraphy",
+   "traits": {
+    "ornament": 2,
+    "tradition": -2
+   }
+  },
+  {
+   "text": "warm palette",
+   "traits": {
+    "warmth": 2
+   }
+  },
+  {
+   "text": "muted palette",
+   "traits": {
+    "energy": -2,
+    "warmth": 1
+   }
+  },
+  {
+   "text": "monochrome",
+   "traits": {
+    "ornament": -1,
+    "warmth": -1
+   }
+  },
+  {
+   "text": "neon",
+   "traits": {
+    "energy": 2,
+    "warmth": -1
+   }
+  },
+  {
+   "text": "pastel",
+   "traits": {
+    "energy": -1,
+    "warmth": 1
+   }
+  },
+  {
+   "text": "earthy",
+   "traits": {
+    "warmth": 2,
+    "energy": -1
+   }
+  },
+  {
+   "text": "high contrast",
+   "traits": {
+    "energy": 1,
+    "formality": 1
+   }
+  },
+  {
+   "text": "textured",
+   "traits": {
+    "warmth": 1,
+    "ornament": 1
+   }
+  },
+  {
+   "text": "paper texture",
+   "traits": {
+    "warmth": 2,
+    "tradition": -1
+   }
+  },
+  {
+   "text": "grainy",
+   "traits": {
+    "warmth": 1,
+    "tradition": 1
+   }
+  },
+  {
+   "text": "airy",
+   "traits": {
+    "density": -2,
+    "energy": -1
+   }
+  },
+  {
+   "text": "dense",
+   "traits": {
+    "density": 2,
+    "formality": 1
+   }
+  },
+  {
+   "text": "asymmetric",
+   "traits": {
+    "tradition": 2,
+    "energy": 1
+   }
+  },
+  {
+   "text": "kinetic",
+   "traits": {
+    "energy": 2,
+    "tradition": 1
+   }
+  },
+  {
+   "text": "quiet",
+   "traits": {
+    "energy": -2,
+    "ornament": -1
+   }
+  },
+  {
+   "text": "crafted",
+   "traits": {
+    "warmth": 2,
+    "ornament": 1
+   }
+  },
+  {
+   "text": "handmade",
+   "traits": {
+    "warmth": 2,
+    "formality": -1
+   }
+  },
+  {
+   "text": "geometric",
+   "traits": {
+    "ornament": -1,
+    "tradition": 1
+   }
+  },
+  {
+   "text": "organic shapes",
+   "traits": {
+    "warmth": 1,
+    "energy": 1
+   }
+  },
+  {
+   "text": "tactile",
+   "traits": {
+    "warmth": 2,
+    "ornament": 1
+   }
+  },
+  {
+   "text": "experimental",
+   "traits": {
+    "tradition": 2,
+    "energy": 1
+   }
+  }
+ ],
+ "mediums": [
+  {
+   "text": "portfolio",
+   "web": true
+  },
+  {
+   "text": "web shop",
+   "web": true
+  },
+  {
+   "text": "landing page",
+   "web": true
+  },
+  {
+   "text": "website",
+   "web": true
+  },
+  {
+   "text": "blog",
+   "web": true
+  },
+  {
+   "text": "product page",
+   "web": true
+  },
+  {
+   "text": "online exhibition",
+   "web": true
+  },
+  {
+   "text": "web design",
+   "web": true
+  },
+  {
+   "text": "poster",
+   "web": false
+  },
+  {
+   "text": "book cover",
+   "web": false
+  },
+  {
+   "text": "packaging",
+   "web": false
+  },
+  {
+   "text": "timetable",
+   "web": false
+  },
+  {
+   "text": "signage",
+   "web": false
+  },
+  {
+   "text": "record sleeve",
+   "web": false
+  },
+  {
+   "text": "magazine spread",
+   "web": false
+  },
+  {
+   "text": "label",
+   "web": false
+  },
+  {
+   "text": "menu",
+   "web": false
+  },
+  {
+   "text": "shop sign",
+   "web": false
+  },
+  {
+   "text": "catalogue",
+   "web": false
+  },
+  {
+   "text": "ticket",
+   "web": false
+  },
+  {
+   "text": "postage stamp",
+   "web": false
+  },
+  {
+   "text": "business card",
+   "web": false
+  },
+  {
+   "text": "exhibition",
+   "web": false
+  },
+  {
+   "text": "tote bag",
+   "web": false
+  }
+ ]
+}

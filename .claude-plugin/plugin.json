@@ -1,0 +1,18 @@
+{
+  "name": "deslop",
+  "version": "1.0.0",
+  "description": "Audits a website for the marks that make it look AI-built, asks you a short taste quiz, then rebuilds the look and the words around you.",
+  "author": {
+    "name": "Aviral Chandel"
+  },
+  "homepage": "https://github.com/aviral-chandel/deslop",
+  "repository": "https://github.com/aviral-chandel/deslop",
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "website",
+    "ai-slop",
+    "audit",
+    "skill"
+  ]
+}

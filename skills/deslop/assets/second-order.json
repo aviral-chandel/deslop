@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "fonts": [
+    "Fraunces",
+    "Unbounded",
+    "Bricolage Grotesque",
+    "Syne",
+    "Instrument Serif",
+    "Instrument Sans",
+    "Playfair Display",
+    "Iowan Old Style",
+    "Charter",
+    "Avenir Next"
+  ],
+  "phrases": [],
+  "motifs": [
+    {
+      "id": "italic-serif-accent",
+      "label": "italic serif accent word",
+      "signs": "One word in each headline set in an italic serif face, in a different colour or weight from the rest of the line."
+    },
+    {
+      "id": "cream-paper-ink",
+      "label": "cream paper and ink editorial look",
+      "signs": "A cream or beige page, near-black ink text, a serif display face, thin hairline dividers in a beige tone, small caps labels.",
+      "colors": [
+        "#d9d0bf"
+      ]
+    }
+  ]
+}

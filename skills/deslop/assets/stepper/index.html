@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Your site, step by step</title>
+<link rel="stylesheet" href="/stepper.css?t={{token}}">
+<link rel="stylesheet" href="/boards.css?t={{token}}">
+<script src="/samples.js?t={{token}}" defer></script>
+<script src="/page.js?t={{token}}" defer></script>
+<script src="/stepper.js?t={{token}}" defer></script>
+<script src="/boards.js?t={{token}}" defer></script>
+</head>
+<body data-stage="{{stage}}">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">De-slop</p>
+    <nav aria-label="Steps"><ol id="steps" class="steps"></ol></nav>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  <p class="loading">Loading.</p>
+</main>
+<footer class="bottom">
+  <div class="wrap bar" id="bar"></div>
+</footer>
+<noscript><p class="wrap">This page needs JavaScript. Close it and tell Claude, and the questions will come in the chat instead.</p></noscript>
+</body>
+</html>
