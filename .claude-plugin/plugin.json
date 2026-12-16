@@ -8,6 +8,9 @@
   "homepage": "https://github.com/aviral-chandel/deslop",
   "repository": "https://github.com/aviral-chandel/deslop",
   "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/aviral-chandel/deslop#readme",
+  "supportUrl": "https://github.com/aviral-chandel/deslop/issues",
   "keywords": [
     "design",
     "website",

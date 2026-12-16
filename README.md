@@ -47,36 +47,31 @@ browser cannot open, Claude asks the same questions in the chat.
 You need Claude Code. Pick one of these routes, not several, or the skill shows
 up twice.
 
-### One command, with the skills installer
+### One command
+
+In your terminal:
 
 ```bash
-npx skills add aviral-chandel/deslop -g -a claude-code
+claude plugin install deslop --marketplace aviral-chandel/deslop
 ```
 
-This uses [`skills`](https://github.com/vercel-labs/skills), an open source
-installer by Vercel. It needs Node.js 22.20 or later, and it sends anonymous usage
-data unless you set `DISABLE_TELEMETRY=1`. `-g` installs the skill for all your
-projects; leave it out to install it in the current project only. Start a new
-Claude Code session and run the skill with `/deslop`.
+Then start a new Claude Code session. Run the skill with `/deslop:deslop`, or just
+describe what you want in your own words. If Claude Code does not know
+`--marketplace`, run `claude update` first.
 
-### As a Claude Code plugin
-
-In a Claude Code session:
+### Inside a Claude Code session
 
 ```text
 /plugin marketplace add aviral-chandel/deslop
 /plugin install deslop@deslop
 ```
 
-Or from your shell:
+Then run `/reload-plugins`, or start a new session.
 
-```bash
-claude plugin marketplace add aviral-chandel/deslop
-claude plugin install deslop@deslop
-```
+### With another skill installer
 
-Then start a new session, or run `/reload-plugins` in the open one. Run the
-skill with `/deslop:deslop`, or just describe what you want in your own words.
+The skill sits in `skills/deslop`, where installers for agent skills look first.
+Give yours the repo name, `aviral-chandel/deslop`.
 
 ### By hand (zip route)
 
@@ -108,6 +103,8 @@ Nothing else is written outside the site folder.
 
 ## What leaves your computer
 
+- Nothing from the question pages. A small web server on your own computer
+  (127.0.0.1) shows them, and only your browser can reach it.
 - Font files for the previews. The boards load fonts from Google Fonts and
   Fontshare, so your browser contacts those two services.
 - Links you open yourself. When Claude points you at a reference, the page is
