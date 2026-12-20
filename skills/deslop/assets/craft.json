@@ -1,0 +1,2410 @@
+{
+  "version": 1,
+  "areas": [
+    "type",
+    "layout",
+    "motion",
+    "interaction",
+    "imagery",
+    "finish"
+  ],
+  "families": [
+    "printed-format",
+    "object",
+    "place",
+    "process",
+    "event",
+    "game",
+    "collection",
+    "material"
+  ],
+  "concepts": [
+    {
+      "id": "concept.periodical-issue",
+      "family": "printed-format",
+      "label": "One issue of a magazine about them",
+      "what": "The site is set like one issue of a magazine or journal about the owner. The first screen is its cover: the owner's name set across the top like the magazine's title, the issue's date taken from their latest real work, and one cover line about their strongest piece. The navigation reads as a contents page, each entry with a line on what it holds. One section is laid out as a full feature: a larger opening paragraph, one big picture or quote, and the text in two columns on wide screens. Elsewhere the thread is light: page numbers in the margins and a short note at the end on who made what.",
+      "intensity": "medium",
+      "traits": {
+        "formality": 1,
+        "density": 1,
+        "tradition": -1,
+        "ornament": 1
+      },
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "generic": "The magazine template: a cream page, an italic serif accent word in each headline, 'Vol. 01' and 'Issue No. 1' invented for decoration, and every section heading a magazine pun ('The Cover Story', 'Letters to the Editor').",
+      "clear_of": {
+        "CP-11": "The magazine shapes the layout; section titles still say plainly what each section holds.",
+        "CN-05": "The issue date and any number come from real dates in the owner's work; nothing like 'Vol. 01' is made up.",
+        "second-order:cream-paper-ink": "The ground and rules come from the confirmed palette; a magazine does not mean cream paper and beige rules.",
+        "second-order:italic-serif-accent": "Headlines are set whole in the confirmed heading face, with no italic accent word."
+      }
+    },
+    {
+      "id": "concept.timetable",
+      "family": "printed-format",
+      "label": "A printed timetable",
+      "what": "The site is set like a printed timetable: the owner's work or offer is arranged in rows of times, places and stops that read across and down. The first screen shows what is happening now or next (this season's project, today's opening hours, the next date) as the top row, with the rest of the table starting below it. One section is the full table of a real schedule (years of work, classes by day, services by season) with the figures lined up and the current row marked. Elsewhere, each section title is led by its real time or place.",
+      "intensity": "medium",
+      "traits": {
+        "formality": 2,
+        "density": 2,
+        "ornament": -1,
+        "energy": -1
+      },
+      "site_types": [
+        "personal",
+        "business",
+        "other"
+      ],
+      "generic": "A departure board whose letters flip one by one on every heading, and a live clock ticking in the header.",
+      "clear_of": {
+        "CP-11": "Rows and times carry the idea; titles and buttons say plainly what they are, never 'Departures' or 'All aboard'.",
+        "MO-02": "No flipping or typing letters: the table is set once and stays still.",
+        "LA-01": "Rows are led by real times or dates, never by '01 / About' numbers.",
+        "second-order:award-local-clock": "Times are real times from the owner's work or hours; there is no ticking clock."
+      }
+    },
+    {
+      "id": "concept.field-notebook",
+      "family": "printed-format",
+      "label": "A field notebook",
+      "what": "The site reads like the owner's working notebook: dated entries with a place, short notes beside them, and their own photographs or drawings placed in where the entry needs them. The first screen is the latest entry, dated and placed, in the owner's own words from their answers. One section, their strongest project, is told as a run of dated entries from the first visit to the finish. Elsewhere, each section opens with its date and place.",
+      "intensity": "medium",
+      "traits": {
+        "warmth": 2,
+        "formality": -1,
+        "ornament": 1,
+        "tradition": -1
+      },
+      "site_types": [
+        "personal",
+        "business",
+        "other"
+      ],
+      "generic": "A scrapbook: a handwriting font, tape and paper clips drawn on every picture, coffee stains, sticky notes at random angles.",
+      "clear_of": {
+        "CP-11": "The notebook shows in dates, places and how pictures sit; section titles stay plain.",
+        "CN-05": "Dates and places are real ones from the owner's answers; no made-up coordinates or field codes.",
+        "second-order:cream-paper-ink": "The page takes the confirmed palette, never lined cream paper."
+      }
+    },
+    {
+      "id": "concept.working-object",
+      "family": "object",
+      "label": "The object at the centre of their work",
+      "what": "One real object from the owner's work or life (a tool, an instrument, a vehicle, the product itself) anchors the site. It appears once at large scale on the first screen, from their own photograph or drawn in lines from it, with its real parts named in small labels. Some labels lead to sections; the same links are also in the plain navigation. One section is built around the object: its parts or its uses show how the owner works. Elsewhere it comes back only as a small outline beside each section title.",
+      "intensity": "loud",
+      "traits": {
+        "energy": 1,
+        "ornament": 1,
+        "tradition": 1,
+        "warmth": 1
+      },
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "generic": "The field's stock object worn as the interface: a developer's site as a terminal or code editor, a photographer's site as a camera viewfinder with focus brackets and a REC dot, a designer's site as a design-tool canvas with selection handles and named cursors, a product floating as a 3D phone that tilts with the mouse.",
+      "clear_of": {
+        "CP-11": "The object appears in one place and as small outlines; labels, buttons and the footer say plainly what they are.",
+        "CO-02": "The object is real and the owner's own, shown as itself; never a fake terminal, editor or dashboard.",
+        "CO-09": "The labelled object sits beside the content; the plain navigation reaches every section without it.",
+        "CO-10": "Nothing tilts or follows the cursor.",
+        "CN-05": "Labels name real parts; no made-up figure numbers or system readouts."
+      }
+    },
+    {
+      "id": "concept.sleeve-and-notes",
+      "family": "object",
+      "label": "A record sleeve and its notes",
+      "what": "The site is set like an album sleeve. The first screen is the front: one picture or one word from the owner's material, large and square, with their name small in a corner. The work is a running order in two sides, each piece with its year and its length or size. The about section is the sleeve notes: a short piece of writing in their own words. At the end, credits name the real people they worked with and what each did.",
+      "intensity": "medium",
+      "traits": {
+        "warmth": 1,
+        "energy": 1,
+        "ornament": 1,
+        "tradition": -1
+      },
+      "site_types": [
+        "personal",
+        "business",
+        "other"
+      ],
+      "generic": "A vinyl record spinning on the first screen, a play button and a sound wave over the name, an 'audio on' gate before the site.",
+      "clear_of": {
+        "CP-11": "Section titles stay plain ('Work', not 'Track 01'); the sleeve shows in the layout and the credits.",
+        "CO-09": "No sound and no gate: the sleeve is a way of laying out the page, not a player.",
+        "MO-03": "Nothing spins or loops.",
+        "LA-01": "Order numbers belong to the running order of the work only, never to section titles."
+      }
+    },
+    {
+      "id": "concept.route",
+      "family": "place",
+      "label": "A route through a place they know",
+      "what": "The site follows a route the owner knows (a tram line, a river, a walk, a delivery round, the road between two of their places), and each section is a stop along it. One line runs down the page and joins the stops; each stop shows its real name beside the plain section title. The first screen is the start of the route with the owner's name and what they do. One section draws the real route fully as a small line map. The last stop is the way to reach them.",
+      "intensity": "medium",
+      "traits": {
+        "warmth": 1,
+        "energy": 1,
+        "density": -1
+      },
+      "site_types": [
+        "personal",
+        "business",
+        "other"
+      ],
+      "generic": "A spinning globe or a map embed with a pin, coordinates and the local time in the header, a 'journey' timeline with a dot and an icon at every year.",
+      "clear_of": {
+        "CP-11": "Each stop shows its real name beside a plain section title; no route puns on buttons or in the footer.",
+        "CN-05": "Stop names are real places from the owner's answers; no made-up coordinates.",
+        "CO-11": "The line joins the stops; it never fills up as a scroll progress bar.",
+        "second-order:award-local-clock": "No clock, weather or coordinates in the header."
+      }
+    },
+    {
+      "id": "concept.floor-plan",
+      "family": "place",
+      "label": "The plan of a place they work in",
+      "what": "The site is organised like the plan of a real place the owner works in or knows well (the studio, the shop, the kitchen, a building they made): each section is a room, and a small plan drawn in lines is the map of the site. The first screen shows the plan at large scale with the rooms named and linked; the same links are in the plain navigation. One section is built fully as a room, its walls framing the content, with its real use and size beside it. Elsewhere each section title carries a small mark of its room on the plan.",
+      "intensity": "loud",
+      "traits": {
+        "formality": 1,
+        "density": 1,
+        "tradition": 1,
+        "ornament": 1
+      },
+      "site_types": [
+        "personal",
+        "business",
+        "other"
+      ],
+      "generic": "An isometric 3D room with clickable things on a desk, a game-like world to walk around before anything can be read.",
+      "clear_of": {
+        "CP-11": "Rooms are named as they really are; section titles stay plain.",
+        "CO-09": "The plan sits beside the content; every section is one click away without it.",
+        "CN-05": "Rooms and sizes are real; nothing is drawn only to look technical."
+      }
+    },
+    {
+      "id": "concept.local-signage",
+      "family": "place",
+      "label": "The signs of their place",
+      "what": "The site borrows how a real place the owner names marks its way: its station name boards, street plates, shop fronts or market price boards. Section titles are set the way those signs are set (their proportions, rules, and how name and direction sit together), in the confirmed fonts and colours. The first screen is one sign at large scale carrying the owner's name and what they do. One section, how to reach them, is built as a full sign with the real address and hours. Elsewhere only the titles carry it.",
+      "intensity": "medium",
+      "traits": {
+        "formality": 1,
+        "energy": 1,
+        "tradition": -1
+      },
+      "site_types": [
+        "personal",
+        "business",
+        "other"
+      ],
+      "generic": "A city skyline drawing in the footer, a landmark photograph behind the first screen, the local time and weather ticking in the header.",
+      "clear_of": {
+        "CP-11": "One sign treatment for titles; the words on the signs stay plain.",
+        "TY-02": "Sign lettering is set in the confirmed faces at readable sizes, never as small tracked uppercase mono labels.",
+        "second-order:award-local-clock": "No ticking time, weather or coordinates; the place shows in how the signs are set."
+      }
+    },
+    {
+      "id": "concept.making-sequence",
+      "family": "process",
+      "label": "From first material to finished thing",
+      "what": "The site follows the owner's real way of making, stage by stage, in their own words for the stages (sketch, test, build, hand over; or sourcing, cutting, firing, glazing). The first screen shows one finished piece with the stages named under it as the way down the page. One section takes one real project and shows it at every stage with the real pictures or notes from in between. Elsewhere each section is marked by the stage it belongs to.",
+      "intensity": "medium",
+      "traits": {
+        "warmth": 1,
+        "density": 1,
+        "energy": 1
+      },
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "generic": "A '01 Discover, 02 Define, 03 Design, 04 Deliver' row of four icon cards that would fit anyone's process.",
+      "clear_of": {
+        "CP-11": "Stages mark sections quietly; section titles stay plain.",
+        "LA-01": "Stages are named in the owner's words, never numbered '01', '02'.",
+        "LA-04": "Stages are shown through one real project, never as a row of identical cards.",
+        "CN-05": "Stages and pictures are real; with no in-between material a stage is named in words, never faked."
+      }
+    },
+    {
+      "id": "concept.recipe-method",
+      "family": "process",
+      "label": "Ingredients and method",
+      "what": "The site is written like a well-set recipe: first what goes in (the tools, materials, people and time the owner's work takes), then the method in short steps, then what comes out. The first screen says what the owner makes, with its main ingredients listed beside it. One section is a full recipe for one real project or service, with amounts and times where the owner gave them. Elsewhere sections are short lists with their quantities lined up on the right.",
+      "intensity": "medium",
+      "traits": {
+        "warmth": 2,
+        "density": 1,
+        "formality": -1
+      },
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "generic": "'The recipe for success' and cooking puns on every heading, a chef's hat icon, skills listed as ingredients with percentages.",
+      "clear_of": {
+        "CP-11": "The recipe shapes lists and one section; headings and buttons never pun on cooking.",
+        "CO-06": "Amounts are real quantities from the owner's answers, never percentages of a skill.",
+        "CO-08": "No food or kitchen icons as decoration.",
+        "LA-01": "Step numbers belong to the method's steps only, never to section titles."
+      }
+    },
+    {
+      "id": "concept.drafts-and-revisions",
+      "family": "process",
+      "label": "Drafts and revisions left in view",
+      "what": "The site shows how the owner's work changed: earlier versions stay visible beside the final ones. The first screen holds the owner's line as it stands now, with a change the owner really made marked on it: wording they corrected or added in their own answers, or an earlier version of their own work that they supplied. Never text from the site before the rebuild, which a model often wrote, and never a claim the rebuild cut. One section sets one project's versions side by side, each dated, with what changed and why. Elsewhere a correction or a date sits in the margin, at most one per section.",
+      "intensity": "loud",
+      "traits": {
+        "tradition": 2,
+        "energy": 1,
+        "ornament": 1
+      },
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "generic": "A fake commit log or terminal diff on a developer's site, 'v2.0' badges on every section, a strikethrough joke on every heading.",
+      "clear_of": {
+        "CP-11": "Struck-through words appear once on the first screen and in one section, never as a joke on every heading.",
+        "CO-02": "Versions are shown as the real work (pictures, wording), never as a fake commit log or code window.",
+        "CN-04": "Every version carries a real date that agrees with the rest of the site.",
+        "CN-05": "Every earlier version is the owner's own, from their answers or work they supplied; no invented draft, and no claim the rebuild cut brought back as a struck-out line."
+      }
+    },
+    {
+      "id": "concept.exhibition",
+      "family": "event",
+      "label": "An exhibition of their work",
+      "what": "The site is hung like an exhibition. The first screen is its poster: a title for the body of work, the owner's name, and the years it covers. Each piece of work hangs as an exhibit with a wall label (title, year, what it is, one line about it). One section is a room of the show: three to five exhibits with a lot of space between them and a short text on the wall. Elsewhere a visitor's guide is the navigation, and the opening hours become how to reach the owner.",
+      "intensity": "loud",
+      "traits": {
+        "formality": 1,
+        "density": -2,
+        "energy": 1
+      },
+      "site_types": [
+        "personal",
+        "business",
+        "other"
+      ],
+      "generic": "A virtual 3D gallery with walls and gold frames to walk through, a velvet rope, a 'click to enter' screen.",
+      "clear_of": {
+        "CP-11": "Section titles stay plain; the exhibition shows in the poster, the labels and the spacing.",
+        "CO-09": "No walk-through and no entry screen: the exhibits are the page.",
+        "LA-04": "Exhibits hang at the size each piece needs, never as a grid of identical cards.",
+        "CN-05": "Every label holds real facts; a field nobody knows is left out."
+      }
+    },
+    {
+      "id": "concept.performance-programme",
+      "family": "event",
+      "label": "A printed programme for a performance",
+      "what": "The site is set like a theatre or concert programme. The first screen is the programme's front: the title of what the owner does, their name, and the season or years. The work runs in order as pieces, each with its running time or dates. One section is the cast list: the real collaborators, clients or team, each with the part they played. Elsewhere an interval marks the turn from the work to the person, and the back page carries the contact.",
+      "intensity": "medium",
+      "traits": {
+        "formality": 1,
+        "ornament": 1,
+        "tradition": -1,
+        "energy": 1
+      },
+      "site_types": [
+        "personal",
+        "business",
+        "other"
+      ],
+      "generic": "A red curtain that opens before the site shows, spotlights following the cursor, a 'Now showing' sign with blinking bulbs.",
+      "clear_of": {
+        "CP-11": "The programme shows in the order, the cast list and the interval; titles and buttons are never stage puns.",
+        "CO-10": "No spotlight or anything else follows the cursor.",
+        "MO-03": "No blinking or looping lights.",
+        "second-order:award-loading-counter": "No curtain or loader: the programme's front is the first screen, readable at once."
+      }
+    },
+    {
+      "id": "concept.lineup-poster",
+      "family": "event",
+      "label": "A festival line-up poster",
+      "what": "The first screen is set like a festival line-up poster: the real names from the owner's work (clients, projects, places, collaborators) in rows of different sizes, the largest for what matters most, with dates and a venue as on a real poster. Each name links to its place in the site. One section, the full list of work, keeps the poster's rows and sizes. Elsewhere, the dates set at the top of each section carry the thread.",
+      "intensity": "loud",
+      "traits": {
+        "energy": 2,
+        "density": 2,
+        "ornament": 1,
+        "formality": -1
+      },
+      "site_types": [
+        "personal",
+        "business",
+        "other"
+      ],
+      "generic": "An endless ticker of tool names and logos running across the page, a cloud of skill tags in pills.",
+      "clear_of": {
+        "CP-11": "The poster is the first screen and one list; section titles stay plain.",
+        "CO-03": "The names stand still in rows; nothing scrolls on its own.",
+        "CO-07": "Names are set as type, never as pills.",
+        "CN-05": "Only real names the owner gave, and client names only where the owner says they may be shown."
+      }
+    },
+    {
+      "id": "concept.scorecard",
+      "family": "game",
+      "label": "A scorecard of a game they know",
+      "what": "The owner's record is set like the scorecard of a game they know (a cricket scorecard, a golf card, a chess score sheet): rows for each year or project, columns for real measures, a total line at the bottom. The first screen shows the current line: what they are working on now and with whom. One section is the full card. Elsewhere the card's ruled lines and lined-up figures set every list and date.",
+      "intensity": "medium",
+      "traits": {
+        "formality": 1,
+        "density": 2,
+        "tradition": -1,
+        "energy": 1
+      },
+      "site_types": [
+        "personal",
+        "business",
+        "other"
+      ],
+      "generic": "Experience points, level-up badges and skill bars at 90 percent, a playable mini-game in front of the content.",
+      "clear_of": {
+        "CP-11": "The card sets the record and its lists; headings and buttons never pun on the game.",
+        "CO-06": "Columns hold real counts and dates, never skill percentages.",
+        "CO-05": "Every figure on the card is a real count with its label in words.",
+        "CO-09": "Nothing to play before the content; the card is the content."
+      }
+    },
+    {
+      "id": "concept.rules-of-play",
+      "family": "game",
+      "label": "The rules sheet from a game box",
+      "what": "The site is written like the rules sheet inside a board game's box: the aim (what the owner does and for whom), what is in the box (their services, parts or tools, each shown), how to play (how working with them goes, in short steps), and scoring (the proof). The first screen is the box lid: the name large, with one clear line of what it is. One section, how to play, is set fully as rules with small diagrams. Elsewhere the list of what is in the box comes back as the index of what is offered.",
+      "intensity": "loud",
+      "traits": {
+        "energy": 1,
+        "warmth": 1,
+        "formality": -1,
+        "tradition": 1
+      },
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "generic": "Pixel art and an arcade 'press start' screen, a quiz or mini-game to play before the content, game puns on every button.",
+      "clear_of": {
+        "CP-11": "The rules shape one section and the order; buttons and titles say plainly what they do.",
+        "CO-09": "Nothing to play before the content; the rules are read, not played.",
+        "CO-08": "Diagrams are drawn for this site from the owner's real steps; no stock game icons."
+      }
+    },
+    {
+      "id": "concept.catalogue-of-works",
+      "family": "collection",
+      "label": "A catalogue of works",
+      "what": "Every piece of the owner's work gets an entry like one in a museum's catalogue: a number made of the year and its order in that year (2024.3), the title, what it is made of or with, its size or length, and where it is now. The first screen shows the latest work as a large picture with its entry beside it. One section is the catalogue itself, pictures and entries in order. At the end, an index lists the works by year and by kind.",
+      "intensity": "medium",
+      "traits": {
+        "formality": 2,
+        "density": 1,
+        "tradition": -1,
+        "ornament": -1
+      },
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "generic": "A masonry wall of thumbnails that zoom on hover, a bento grid of project cards with tags in pills.",
+      "clear_of": {
+        "CP-11": "Entries carry the idea; section titles stay plain.",
+        "LA-04": "Entries follow each work's shape and size, never a grid of identical cards.",
+        "LA-01": "Catalogue numbers belong to works and carry the year; section titles are never numbered.",
+        "CN-05": "Every field of an entry is a real fact; an unknown field is left out."
+      }
+    },
+    {
+      "id": "concept.shelf-of-spines",
+      "family": "collection",
+      "label": "A shelf of spines",
+      "what": "The work stands like a shelf of books, records or boxes seen from the front: each piece is a spine with its title running up it, its year, and a width that follows its real size (pages, months, number of pictures). The first screen is the shelf. Choosing a spine opens its cover and story below the shelf; the same works are also listed in plain text. One section is that opened piece. Elsewhere a thin spine marks the start of each project.",
+      "intensity": "loud",
+      "traits": {
+        "energy": 1,
+        "ornament": 1,
+        "warmth": 1,
+        "tradition": 1
+      },
+      "site_types": [
+        "personal",
+        "business",
+        "other"
+      ],
+      "generic": "3D books that tilt and flip on hover, a cosy library photograph behind everything, cards rotating in space.",
+      "clear_of": {
+        "CP-11": "The shelf is one part of the site; section titles stay plain.",
+        "CO-10": "Spines answer hover and keyboard focus where they stand; nothing tilts toward the cursor.",
+        "CN-05": "Spine widths come from real sizes; without them every spine has the same width.",
+        "FN-04": "Every work is listed in the page itself and reads with scripts off."
+      }
+    },
+    {
+      "id": "concept.sample-book",
+      "family": "material",
+      "label": "A sample book of their material",
+      "what": "The site is set like a maker's sample book: each part of the work is a sample of the owner's material (a cut of cloth, a block of wood, a print test, a screen of the product) with its real properties on a label beside it. The first screen is one sample shown large and close, edge to edge, with the owner's name on its label. One section sets several samples in a row, compared by the same properties. Elsewhere each section opens with a small piece of its sample.",
+      "intensity": "medium",
+      "traits": {
+        "warmth": 1,
+        "ornament": 1,
+        "formality": 1,
+        "density": 1
+      },
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "generic": "A grid of colour chips with hex codes for a designer, paint swatches standing in for skills.",
+      "clear_of": {
+        "CP-11": "Samples and labels carry the idea; section titles stay plain.",
+        "CN-05": "Properties are real ones from the owner's answers; no hex codes or codes shown as decoration.",
+        "LA-04": "Samples differ in size and shape with what they are, never a grid of identical cards."
+      }
+    },
+    {
+      "id": "concept.fold-and-seam",
+      "family": "material",
+      "label": "Built along the joins of their craft",
+      "what": "The page is put together the way the owner's material is: the edges between sections become the joins of their craft (a printed sheet's fold, a garment's seam, a wood joint, a weld, the cut lines of a sheet of labels). The first screen shows the material whole, before it is cut or folded. One section, the strongest project, is laid out as panels joined along that line and read in order. Elsewhere only the section edges carry the join.",
+      "intensity": "medium",
+      "traits": {
+        "ornament": 2,
+        "warmth": 1,
+        "formality": -1
+      },
+      "site_types": [
+        "personal",
+        "business",
+        "other"
+      ],
+      "generic": "Torn paper edges and tape between every section, dashed stitching round every box, a crumpled paper background.",
+      "clear_of": {
+        "CP-11": "The join is in the section edges and one section; words stay plain.",
+        "LA-06": "The join is a line between sections, never a pattern behind the page.",
+        "second-order:award-grain-overlay": "No texture over the page to make it look like material; the join is drawn as a line."
+      }
+    },
+    {
+      "id": "concept.strata",
+      "family": "material",
+      "label": "Layers laid down over time",
+      "what": "The page reads like layers in the ground, a cut through a cliff, or coats of paint on an old wall: the newest work at the top, older work further down, each layer with its dates at the edge and a height that follows how long it lasted. The first screen is the surface: what the owner does now. One section shows the full cut, every layer with its years. Elsewhere the edge between two sections shows the change of layer.",
+      "intensity": "loud",
+      "traits": {
+        "tradition": 1,
+        "warmth": 1,
+        "density": 1,
+        "energy": -1
+      },
+      "site_types": [
+        "personal",
+        "business",
+        "other"
+      ],
+      "generic": "Layered mountain ranges sliding behind the first screen, an endless zoom into the page, a vertical timeline with a dot and an icon at every year.",
+      "clear_of": {
+        "CP-11": "Layers carry the idea; section titles stay plain.",
+        "CN-04": "Layer dates agree with every other date on the site.",
+        "CN-05": "Layer heights follow real lengths of time; without them the layers are equal.",
+        "second-order:award-scroll-hijack": "Going deeper is ordinary scrolling; nothing takes over the wheel."
+      }
+    }
+  ],
+  "moves": [
+    {
+      "id": "move.type.cropped-word",
+      "area": "type",
+      "label": "One word at poster size, cut by the edge of the screen",
+      "what": "One word that matters to the owner is set so large that the edge of the screen cuts it, once on the whole site, at the start of the section it belongs to.",
+      "intensity": "loud",
+      "traits": {
+        "energy": 2,
+        "tradition": 1,
+        "density": -1
+      },
+      "motion": "none",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [
+        "move.imagery.word-as-picture"
+      ],
+      "generic": "The owner's name stretched edge to edge across the first screen or the footer; a giant outlined word sitting behind the content as wallpaper.",
+      "make_it_theirs": "The word comes from the owner's own answers (a place they named, their material, the verb of their craft), never their name and never a slogan. It opens the section it names and is cut on the side that leads into that section's content.",
+      "rules": [
+        "The big word is real text in the confirmed heading face; the section keeps its normal heading, and if the big word repeats it, the big copy is hidden from screen readers (aria-hidden).",
+        "Size with clamp() against the screen width; the section clips its own overflow (overflow: clip) so the page never scrolls sideways at any width.",
+        "At 390 px at least two thirds of the word is still visible, so it stays recognisable.",
+        "Solid colour from the palette; never an outline-only word and never a gradient fill."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "second-order:award-giant-footer-name": "Never the owner's name and never in the footer; one word from their material, once, where its section starts.",
+        "TY-04": "Solid colour from the palette, never a gradient inside the letters."
+      },
+      "retired": "On the first real run two reviewers read it as the stock award-site move however it was set; kept only so older craft files still read."
+    },
+    {
+      "id": "move.type.hand-set",
+      "area": "type",
+      "label": "Typesetting finished by hand",
+      "what": "The small things a good typesetter fixes: real quotation marks and apostrophes, quotes that hang just outside the text edge, figures that line up in tables, small capitals for abbreviations, and headings and paragraphs that never end on one lonely word.",
+      "intensity": "quiet",
+      "traits": {
+        "formality": 1,
+        "tradition": -1,
+        "ornament": -1
+      },
+      "motion": "none",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [],
+      "generic": "Straight typewriter quotes everywhere, headings that end on a single word, wobbling figures in a price list; or text-wrap: balance pasted on every element and nothing else done.",
+      "make_it_theirs": "Apply it where the owner's own words and figures are: hang the quote marks on their testimonials or pulled quotes, line up the figures of their prices, years or times, and use small capitals on the abbreviations their field really uses.",
+      "rules": [
+        "text-wrap: balance on headings and text-wrap: pretty on paragraphs; both fall back quietly where unsupported.",
+        "Lined-up figures with font-variant-numeric: tabular-nums, and small capitals with font-variant-caps, only when the confirmed face has those features (check its feature list); otherwise leave that part out and never fake small capitals by shrinking capitals.",
+        "Hanging quotes with hanging-punctuation where supported, otherwise a negative text-indent of about 0.4em on the quoted paragraph, checked at 390 px so nothing leaves the screen.",
+        "Typographic quotes and apostrophes written into the text itself, with the owner's wording unchanged."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "TY-02": "Small capitals only on real abbreviations in the body face at body size, never small tracked uppercase mono labels."
+      }
+    },
+    {
+      "id": "move.type.running-head",
+      "area": "type",
+      "label": "A line at the top that names where you are",
+      "what": "A short line at the top of the page, like the running head of a book, says which section you are reading and where it sits among the rest (for example 'Work, 2 of 5'). It changes as you read; nothing slides or fills.",
+      "intensity": "quiet",
+      "traits": {
+        "formality": 1,
+        "tradition": -1,
+        "density": 1
+      },
+      "motion": "none",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [
+        "move.layout.contents-nav",
+        "move.layout.sticky-titles"
+      ],
+      "generic": "A thin bar across the top of the screen that fills up as the page scrolls.",
+      "make_it_theirs": "It uses the owner's section titles exactly as written, and takes the shape of the big idea's printed world: a book's running head, the current piece in a programme, the stop on a route. It shows words, never a filling bar.",
+      "rules": [
+        "The section titles are in the page; a small script (IntersectionObserver) only changes which one is shown. With scripts off it shows the site's name and stays still.",
+        "It sits inside the existing navigation or the top margin, never as a second fixed bar over the content; under 600 px it is left out (the navigation already says where things are).",
+        "No aria-live announcements on every change; the navigation's aria-current carries the place for screen readers.",
+        "No animation-timeline and no width that grows with scrolling."
+      ],
+      "reworks": [
+        "CO-11"
+      ],
+      "clear_of": {
+        "IN-01": "It lives inside the existing navigation or the page margin, never in a translucent blurred bar of its own."
+      }
+    },
+    {
+      "id": "move.type.lines-rise",
+      "area": "type",
+      "label": "One heading whose lines rise into place",
+      "what": "On the first screen only, the main heading's lines slide up into place one after another, once, in under a second. Every other heading on the site is simply there.",
+      "intensity": "medium",
+      "traits": {
+        "energy": 1,
+        "tradition": 1,
+        "ornament": 1
+      },
+      "motion": "slide-stagger",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [
+        "move.motion.first-screen-opening",
+        "move.motion.picture-settle"
+      ],
+      "generic": "Every heading split into letters or words that fly, fade or blur in as you scroll.",
+      "make_it_theirs": "The heading is the owner's own first line, broken into phrases where its meaning breaks, and the pace follows how they would say it aloud (a longer pause before the phrase that matters). Only this heading moves.",
+      "rules": [
+        "Phrases, never letters: write one span per phrase (display: block) with overflow clipped on its wrapper; a phrase that wraps on a phone rises as one block.",
+        "The start position is set only under a js class added in the page head (html.js) and only inside @media (prefers-reduced-motion: no-preference); with reduced motion or scripts off the heading is simply there.",
+        "Starts at once on load, at most 900 ms from first to last phrase, and runs once; never again on scroll.",
+        "Moves with transform only, so the words are readable the whole time and the layout never shifts."
+      ],
+      "reworks": [
+        "MO-01"
+      ],
+      "clear_of": {
+        "second-order:award-letter-reveals": "Phrases rise once, on one heading only, on the first screen; never letters, never every heading, never on scroll.",
+        "MO-02": "Nothing types itself out; each phrase is whole from the start."
+      }
+    },
+    {
+      "id": "move.type.margin-notes",
+      "area": "type",
+      "label": "Notes in the margin",
+      "what": "Short asides sit in the margin beside the paragraph they belong to, like notes in a well-made book: a source, a date, a name, a small correction.",
+      "intensity": "quiet",
+      "traits": {
+        "formality": 1,
+        "density": 1,
+        "tradition": -1
+      },
+      "motion": "none",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [
+        "move.layout.sticky-titles"
+      ],
+      "generic": "Pop-up 'fun fact' bubbles and tooltips sprinkled over the text.",
+      "make_it_theirs": "Every note is a real fact from the owner's answers, proof or references: where a photograph was taken, who a client was, the year something happened, the source of a figure. No note is written just to fill the margin.",
+      "rules": [
+        "On wide screens the notes sit in a side column next to their paragraph (a grid column or a float); under 760 px each note falls in just after its paragraph, smaller and indented, never hidden.",
+        "Notes are plain text in the page (aside or small), never tooltips or hover pop-ups.",
+        "At most one note per paragraph, and a section may have none.",
+        "Notes are set in the body face, at least 14 px."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "CN-05": "Notes hold real facts only; never made-up coordinates, figure numbers or system labels.",
+        "TY-02": "Notes are in the body face at a readable size, never small tracked uppercase mono."
+      }
+    },
+    {
+      "id": "move.type.one-leap",
+      "area": "type",
+      "label": "One leap in size in every section",
+      "what": "Each section has one thing set far larger than everything else in it (a year, a short title, a price, a place name), and the rest stays small and calm, so every section has a clear place where the eye starts.",
+      "intensity": "medium",
+      "traits": {
+        "energy": 1,
+        "density": -1,
+        "ornament": -1
+      },
+      "motion": "none",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [],
+      "generic": "Every heading huge and every paragraph tiny, the same everywhere; or a row of big numbers with plus signs and tiny labels.",
+      "make_it_theirs": "The large item in each section is the fact that section is about in the owner's material: the year of a job, the name of a dish, the town of a project. It is chosen per section and is not the same kind of thing twice in a row.",
+      "rules": [
+        "One oversized item per section, at most one step above the scale's display size; everything else uses the normal scale.",
+        "A large number always has its meaning in words beside it, in the same sentence; a number is never there for decoration.",
+        "Sizes with clamp(); at 390 px no word breaks in the middle and nothing runs off the screen."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "CO-05": "Large figures are dates, prices or sourced facts with their meaning in words, never a row of stat boxes with plus signs.",
+        "TY-03": "The leap is one whole item per section, never one coloured or italic word inside a headline."
+      }
+    },
+    {
+      "id": "move.type.index-leaders",
+      "area": "type",
+      "label": "Lists set like the index of a book",
+      "what": "Lists of work, clients, places or prices are set like a book's index: the name on the left, a row of dots, the year, page or price on the right.",
+      "intensity": "quiet",
+      "traits": {
+        "formality": 1,
+        "tradition": -1,
+        "density": 1
+      },
+      "motion": "none",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [],
+      "generic": "Every skill or service in its own pill-shaped tag, or a grid of identical cards with an icon on each.",
+      "make_it_theirs": "It uses the owner's real list (projects with years, services with prices, places with dates), and the right-hand column holds the true value; an entry with no value has no dots and no made-up number.",
+      "rules": [
+        "The dots are a flex row with a dotted border or a repeating background between name and value, hidden from screen readers; the name and value are plain text.",
+        "Lined-up figures (tabular-nums) in the value column when the face has them.",
+        "On phones a long name wraps and the value stays on its last line; nothing runs off the screen."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "CO-07": "Entries are lines of text, never pills.",
+        "LA-04": "One list, never a grid of identical cards."
+      }
+    },
+    {
+      "id": "move.type.spoken-quote",
+      "area": "type",
+      "label": "Someone else's words, set large",
+      "what": "One sentence that a real client, teacher or colleague said about the owner is set at display size, with its quotation marks hanging outside the text and the speaker's name under it.",
+      "intensity": "medium",
+      "traits": {
+        "warmth": 1,
+        "energy": 1,
+        "formality": 1
+      },
+      "motion": "none",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [],
+      "generic": "A sliding carousel of testimonials with five stars and round headshots; praise with no name on it.",
+      "make_it_theirs": "The quote is a real sentence from the owner's proof or answers, word for word, with who said it and when. With no real quote, this detail is skipped and a spare takes its place.",
+      "rules": [
+        "One quote on the site, in a blockquote with a cite line; never a carousel and never auto-rotating.",
+        "Hanging quotation marks with hanging-punctuation or a negative text-indent, checked at 390 px.",
+        "At most about 25 words at display size; a longer quote is set at the largest heading size instead."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "CP-08": "A named person's own words, with their name; never praise without a source.",
+        "CN-01": "Never a placeholder quote; no real quote means no quote."
+      }
+    },
+    {
+      "id": "move.layout.grid-crossing",
+      "area": "layout",
+      "label": "One thing per section breaks out of its column",
+      "what": "In each section, one picture or heading reaches across the column edge into the margin or a little into the next section, so the page stops reading as a stack of boxes.",
+      "intensity": "medium",
+      "traits": {
+        "energy": 1,
+        "tradition": 1,
+        "formality": -1
+      },
+      "motion": "none",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [],
+      "generic": "Cards and stickers scattered at random angles all over the page; everything overlapping everything.",
+      "make_it_theirs": "What crosses is the strongest item of that section in the owner's material, and it crosses in the direction the big idea travels (down a route, across a timetable, from one layer into the next).",
+      "rules": [
+        "Done with grid columns that span into the gutter or with negative margins; no absolute positioning that could land on text.",
+        "Nothing that crosses ever covers text or a control; check at 390, 768 and 1440 px.",
+        "Under 760 px the crossing item becomes full width; the page never scrolls sideways.",
+        "One crossing per section at most, and not in every section if the page has more than five."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "CO-09": "The crossing item is content of the section itself, never a decoration in front of it.",
+        "LA-04": "Breaking the grid once per section is what keeps the page from reading as identical boxes."
+      }
+    },
+    {
+      "id": "move.layout.text-on-picture",
+      "area": "layout",
+      "label": "A heading laid over the edge of a photograph",
+      "what": "One heading sits partly over the edge of one of the owner's photographs, placed on a quiet part of it so both the words and the picture read.",
+      "intensity": "medium",
+      "traits": {
+        "energy": 1,
+        "ornament": 1,
+        "tradition": 1
+      },
+      "motion": "none",
+      "needs": [
+        "photo"
+      ],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [],
+      "generic": "White text over a whole photograph darkened by a black gradient, the stock first screen of a thousand sites.",
+      "make_it_theirs": "The overlap sits where that photograph has calm space (sky, wall, table top), and the words are the section's own heading in the owner's words.",
+      "rules": [
+        "Text reaches 4.5:1 against what is behind it at every width: place it over the calm part, or let it overlap the picture only by its edge; never darken the whole picture to make it work.",
+        "Under 600 px the heading moves off the picture onto the page ground.",
+        "One overlap on the site."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "LA-02": "It is one section's heading over its own picture, never the stock first screen with a dimmed photograph behind a giant name."
+      }
+    },
+    {
+      "id": "move.layout.sticky-titles",
+      "area": "layout",
+      "label": "Section titles that stay while the section scrolls",
+      "what": "On wide screens, each section's title, with one line of what it holds, stays in place in a narrow column on the left while the section's content scrolls past beside it.",
+      "intensity": "quiet",
+      "traits": {
+        "formality": 1,
+        "density": 1,
+        "energy": -1
+      },
+      "motion": "none",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [
+        "move.type.running-head",
+        "move.type.margin-notes"
+      ],
+      "generic": "A section pinned in place while the wheel drives its content sideways or zooms through it.",
+      "make_it_theirs": "The column holds what orients the reader in the big idea (the stop name on a route, the date in a notebook, the piece in a programme) next to the owner's own section title.",
+      "rules": [
+        "position: sticky only, no script; scrolling stays the browser's own.",
+        "Under 900 px the title sits above its content and nothing sticks.",
+        "The sticky column is short enough to fit a 720 px tall laptop screen and never covers content."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "second-order:award-pinned-sideways": "Only the title column sticks; the content scrolls down normally, nothing moves sideways.",
+        "second-order:award-scroll-hijack": "Plain CSS sticky; the wheel and the trackpad are never taken over."
+      }
+    },
+    {
+      "id": "move.layout.full-bleed-moment",
+      "area": "layout",
+      "label": "One band edge to edge at the turning point",
+      "what": "One moment on the page runs the full width of the screen with no margins: one photograph, one sentence or one field of colour, placed where the story turns.",
+      "intensity": "medium",
+      "traits": {
+        "energy": 1,
+        "density": -1,
+        "ornament": 1
+      },
+      "motion": "none",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [
+        "move.imagery.detail-blowup"
+      ],
+      "generic": "A full-screen video behind the first screen, or a wide picture band between every pair of sections.",
+      "make_it_theirs": "The band holds the single strongest piece of the owner's material (their best photograph, the one sentence a client said, the place they named) and sits at the turn the big idea marks: the interval in a programme, the middle of a route, the change of layer.",
+      "rules": [
+        "One band on the whole site.",
+        "A photograph band uses object-fit: cover with an object-position chosen so the subject stays in frame at 390, 768 and 1440 px.",
+        "Text in the band reaches 4.5:1 against the colour or the part of the picture behind it."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "LA-03": "One band at one chosen moment, never a band between every section."
+      }
+    },
+    {
+      "id": "move.layout.changing-widths",
+      "area": "layout",
+      "label": "Sections at different widths",
+      "what": "Sections change width with what they hold: a narrow column for reading, a wide spread for pictures, a middle width for lists, so the page has a rhythm instead of one container all the way down.",
+      "intensity": "quiet",
+      "traits": {
+        "energy": 1,
+        "formality": -1,
+        "density": -1
+      },
+      "motion": "none",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [],
+      "generic": "Every section in the same centred container, the same width from top to bottom.",
+      "make_it_theirs": "Widths follow what each of the owner's sections holds, and the widest goes to their strongest material.",
+      "rules": [
+        "Three widths at most, written as tokens; reading text never runs wider than about 75 characters.",
+        "On phones every section shares the same side margins.",
+        "Sections keep the owner's order; only their widths change."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "LA-03": "The width of each section follows its content, not one template container."
+      }
+    },
+    {
+      "id": "move.layout.hand-scrolled-row",
+      "area": "layout",
+      "label": "A sideways row you scroll by hand",
+      "what": "A secondary set of items (a series of photographs, the stages of one project) sits in one row that you swipe or scroll sideways yourself, with the next item showing at the edge so it is clear there is more.",
+      "intensity": "medium",
+      "traits": {
+        "energy": 1,
+        "density": 1,
+        "formality": -1
+      },
+      "motion": "none",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [
+        "move.motion.scroll-scene"
+      ],
+      "generic": "A section pinned in place while the wheel slides panels sideways; a carousel that plays by itself.",
+      "make_it_theirs": "Only for a secondary set from the owner that reads in order (a series of photographs, the stages of one project), in their order, with a heading that says how many there are. Never the owner's main work, services or products: those are read top to bottom, all of them visible without scrolling sideways.",
+      "rules": [
+        "Native sideways scrolling (overflow-x: auto) with scroll-snap-type: x proximity; never pinned and never driven by the wheel in a script.",
+        "Each item is a link or a figure reachable by keyboard; the strip is a labelled region, its scrollbar stays visible, and the next item peeks in by at least 10 percent.",
+        "Never plays by itself.",
+        "Works the same with scripts off; on phones it is the same swipeable row."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "second-order:award-pinned-sideways": "Nothing is pinned; the row scrolls sideways only when the visitor scrolls it.",
+        "second-order:award-scroll-hijack": "Native scrolling only; no script touches the wheel or touch events."
+      }
+    },
+    {
+      "id": "move.layout.contents-nav",
+      "area": "layout",
+      "label": "Navigation that reads as a contents page",
+      "what": "The navigation reads like a book's contents page: each section's title with a short line of what is in it, and the section you are reading marked.",
+      "intensity": "quiet",
+      "traits": {
+        "formality": 1,
+        "density": 1,
+        "tradition": -1
+      },
+      "motion": "none",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [
+        "move.type.running-head"
+      ],
+      "generic": "A floating pill-shaped menu with a blurred background and numbered items ('01 / About').",
+      "make_it_theirs": "Entries use the owner's own section titles and a line taken from each section's content; the mark for where you are takes the big idea's form (a stop on the route, a page number in the issue).",
+      "rules": [
+        "Plain links in the page; a small script sets aria-current on the section in view, and with scripts off it is simply the list of sections.",
+        "No numbers in front of the titles unless they are real page numbers or real dates.",
+        "On phones it is the content of the menu, never a second menu."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "LA-01": "Entries are titles with a line of content, never '01 / About'.",
+        "IN-01": "It takes the confirmed direction's look; never a translucent blurred bar or a floating pill."
+      }
+    },
+    {
+      "id": "move.layout.poster-first-screen",
+      "area": "layout",
+      "label": "A first screen composed like a poster",
+      "what": "The first screen is composed like a poster: the main words pushed hard to one side or edge, one picture or shape set against them, and a large amount of space held on purpose, so the eye travels one way through it.",
+      "intensity": "loud",
+      "traits": {
+        "energy": 2,
+        "tradition": 1,
+        "density": -1
+      },
+      "motion": "none",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [],
+      "generic": "The stock first screen: a small pill, a giant centred name, one line, two buttons; or a split screen with a code window on the right and 'Scroll to explore' with a bouncing arrow at the bottom.",
+      "make_it_theirs": "The weight and the empty space are placed by the big idea and the owner's strongest item: their best piece of work, the place they named, or the one word that matters, sits where the eye lands.",
+      "rules": [
+        "The owner's name, what they do and one way in are readable without scrolling at 390 and 1440 px.",
+        "The first screen is at most the screen's height (100svh) and the top of the next section shows, so nobody needs to be told to scroll.",
+        "On phones the composition becomes a single column with the same order of reading; nothing overlaps text."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "LA-02": "No pill, no centred giant name with two buttons; the composition comes from the idea and the owner's material.",
+        "second-order:award-scroll-cue": "No 'scroll to explore', no bouncing arrow, no spinning circle of text; the next section's top edge shows instead."
+      }
+    },
+    {
+      "id": "move.motion.first-screen-opening",
+      "area": "motion",
+      "label": "A first screen that settles into place in under a second",
+      "what": "When the page opens, its parts settle into place in a short, ordered sequence, less than a second in all. The words can be read from the very start and nothing waits.",
+      "intensity": "medium",
+      "traits": {
+        "energy": 2,
+        "ornament": 1,
+        "tradition": 1
+      },
+      "motion": "cinematic-intro",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [
+        "move.type.lines-rise",
+        "move.motion.picture-settle"
+      ],
+      "generic": "A loading screen counting from 0 to 100 before anything shows, then a curtain wiping away to reveal the page.",
+      "make_it_theirs": "The order follows the big idea and the owner's material: a programme's rule line before its title, a route drawn from its first stop, a catalogue picture before its entry. The owner's name and what they do are among the first things in place.",
+      "rules": [
+        "At most 900 ms from the first paint to the last part settling, with no delay before the first movement; nothing waits for images or fonts to load.",
+        "Only inside @media (prefers-reduced-motion: no-preference); with reduced motion or scripts off the page is simply there.",
+        "Start positions are set only under a js class added in the page head (html.js), and use transform so text stays readable; never text hidden with opacity 0 in plain CSS.",
+        "Runs once on load; never again on scroll, and never blocks scrolling or clicking while it runs."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "second-order:award-loading-counter": "No loader, no counter and no curtain; the page is there from the first paint and only settles.",
+        "CO-09": "Nothing stands in front of the content; it can be read and clicked at once.",
+        "second-order:award-scroll-cue": "The sequence ends on the content, never on a 'scroll' hint or a bouncing arrow."
+      }
+    },
+    {
+      "id": "move.motion.picture-settle",
+      "area": "motion",
+      "label": "The first picture settles into its frame",
+      "what": "The first photograph on the page starts slightly larger than its frame and eases back to its true crop once, in about half a second, as if a camera had just come to rest.",
+      "intensity": "quiet",
+      "traits": {
+        "energy": 1,
+        "warmth": 1,
+        "ornament": -1
+      },
+      "motion": "cinematic-intro",
+      "needs": [
+        "photo"
+      ],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [
+        "move.motion.first-screen-opening",
+        "move.type.lines-rise"
+      ],
+      "generic": "A hero photograph that slowly zooms forever, or every picture on the page scaling up as it enters.",
+      "make_it_theirs": "The picture is the owner's own first photograph and the crop it settles on frames what matters in it (their hands at work, the shop front, the product in use).",
+      "rules": [
+        "One picture, once, on load: a scale of at most 1.06 to 1 over 400 to 700 ms, inside @media (prefers-reduced-motion: no-preference); with reduced motion it is shown at its final crop.",
+        "The picture keeps its space from the start (width and height set), so nothing shifts.",
+        "Never loops and never restarts on scroll."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "MO-03": "It plays once and stops; nothing zooms forever.",
+        "MO-01": "One picture on the first screen only; nothing else enters."
+      }
+    },
+    {
+      "id": "move.motion.crop-opens",
+      "area": "motion",
+      "label": "One picture whose crop opens as you scroll",
+      "what": "One photograph starts as a narrow slice of itself and opens to its full frame as it moves up the screen, following the reader's scrolling, then stays open.",
+      "intensity": "medium",
+      "traits": {
+        "energy": 1,
+        "tradition": 1,
+        "ornament": 1
+      },
+      "motion": "scroll-linked",
+      "needs": [
+        "photo"
+      ],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [
+        "move.motion.slower-layer",
+        "move.motion.scroll-scene"
+      ],
+      "generic": "Every picture on the page scaling up and fading in on scroll, or parallax on every image.",
+      "make_it_theirs": "Choose the owner's photograph that holds a reveal (a wide place after a close detail, the finished piece after its corner), and start the slice on that detail.",
+      "rules": [
+        "A scroll-driven animation (animation-timeline: view()) on clip-path, inside @supports (animation-timeline: view()) and @media (prefers-reduced-motion: no-preference); everywhere else, and with reduced motion, the picture shows whole.",
+        "No scroll listener needed; never a library.",
+        "One picture on the site; its alt text describes the whole picture."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "MO-01": "One picture opens with the reader's own scrolling; no section waits to fade in."
+      }
+    },
+    {
+      "id": "move.motion.colour-handover",
+      "area": "motion",
+      "label": "One section's colour handing over to the next",
+      "what": "Between two chosen sections, the page colour shifts from the first section's colour to the second's as you scroll across the edge, like the light changing in a room.",
+      "intensity": "medium",
+      "traits": {
+        "warmth": 1,
+        "energy": 1,
+        "ornament": 1
+      },
+      "motion": "scroll-linked",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [],
+      "generic": "The background switching colour at every section, the same trick on every award site.",
+      "make_it_theirs": "Only between the two of the owner's sections where the mood really turns (from the work to the person, from day to evening on a route, from one layer to the next), and both colours come from the confirmed palette.",
+      "rules": [
+        "Once on the site, between two sections only.",
+        "A scroll-driven animation (animation-timeline: view()) on one wrapper, or one IntersectionObserver that swaps a class with a short transition; both inside @media (prefers-reduced-motion: no-preference). With reduced motion the colour changes at the section edge with no transition.",
+        "Text reaches 4.5:1 at every point between the two colours; check the colour halfway between them too."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "LA-03": "One change of colour at one real turn in the story, never a new colour for every section."
+      }
+    },
+    {
+      "id": "move.motion.list-in-order",
+      "area": "motion",
+      "label": "One list arriving in order, once",
+      "what": "The first time one chosen list comes into view, its rows settle into place one after another, quickly, and then never move again.",
+      "intensity": "quiet",
+      "traits": {
+        "energy": 1,
+        "density": 1,
+        "formality": 1
+      },
+      "motion": "slide-stagger",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [
+        "move.motion.rolling-figure"
+      ],
+      "generic": "Every section, card and heading fading up as it scrolls into view.",
+      "make_it_theirs": "Only the owner's most important list (their projects, their menu, their services), in their order, so the order of arrival is the order of importance they chose.",
+      "rules": [
+        "Rows are visible by default; the start position lives only under html.js and inside @media (prefers-reduced-motion: no-preference). With reduced motion or scripts off the list is simply there.",
+        "Each row starts at most 40 ms after the one before and the whole list settles within 600 ms; it runs once and never again on scrolling back.",
+        "Transform and a short opacity change only; the text is never hidden for more than that 600 ms.",
+        "One list on the site; no fade-up classes anywhere else."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "MO-01": "One list, once, visible without scripts and with reduced motion; never every section."
+      }
+    },
+    {
+      "id": "move.motion.shared-element",
+      "area": "motion",
+      "label": "Pages that hand one picture to the next",
+      "what": "Moving from one page to another, one shared element (a project's picture, a title) travels from its place on the first page to its place on the next, instead of a blank reload.",
+      "intensity": "medium",
+      "traits": {
+        "energy": 1,
+        "tradition": 1,
+        "formality": 1
+      },
+      "motion": "page-transition",
+      "needs": [
+        "multi"
+      ],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [],
+      "generic": "A full-screen wipe or curtain between every page, or a spinner while the next page loads.",
+      "make_it_theirs": "The element that travels is the one that joins the two pages in the owner's material: a project's picture from the list to its own page, a dish from the menu to its story.",
+      "rules": [
+        "Cross-document View Transitions (@view-transition { navigation: auto; }) inside @media (prefers-reduced-motion: no-preference); with reduced motion, and in browsers without it, pages load normally.",
+        "Under 400 ms.",
+        "Each shared element gets a view-transition-name that is unique on its page."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "CO-09": "No wipe or curtain covers the next page; it is there at once."
+      }
+    },
+    {
+      "id": "move.motion.slower-layer",
+      "area": "motion",
+      "label": "One layer drifting at its own pace",
+      "what": "In one section, one drawn or photographed layer drifts a little slower than the page as you scroll, so that section gains depth.",
+      "intensity": "medium",
+      "traits": {
+        "energy": 1,
+        "ornament": 1,
+        "tradition": 1
+      },
+      "motion": "scroll-linked",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [
+        "move.motion.crop-opens",
+        "move.motion.scroll-scene"
+      ],
+      "generic": "Parallax on every section and every picture, or layered mountain ranges sliding behind the first screen.",
+      "make_it_theirs": "The layer belongs to the big idea: the backdrop of the owner's place, the ground under their material, the line of their route.",
+      "rules": [
+        "One layer on the site, moving at most 15 percent slower than the page, with a scroll-driven animation (animation-timeline: view()) on translate.",
+        "Inside @supports (animation-timeline: view()) and @media (prefers-reduced-motion: no-preference); everywhere else, and with reduced motion, the layer is still.",
+        "Never behind body text; text sits on a calm ground."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "second-order:award-scroll-hijack": "Only the layer is driven by scroll; the page itself scrolls at the browser's own pace.",
+        "MO-03": "It moves only while the reader scrolls and never loops."
+      }
+    },
+    {
+      "id": "move.motion.names-on-scroll",
+      "area": "motion",
+      "label": "A line of real names that moves only as you scroll",
+      "what": "One line of real names (clients, places, venues, collaborators) slides a short way sideways as you scroll past it, and stops when you stop.",
+      "intensity": "medium",
+      "traits": {
+        "energy": 2,
+        "density": 1,
+        "formality": -1
+      },
+      "motion": "scroll-linked",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [],
+      "generic": "A ticker of skills and tool logos running sideways forever, doubled so it never ends, with stars between the words.",
+      "make_it_theirs": "Every name is real and comes from the owner's proof or answers, each links to or names where it was used, and the line is written once, never doubled. Client names only where the owner says they may be shown.",
+      "rules": [
+        "Driven by scrolling (animation-timeline: view() on translate, or a passive scroll listener with requestAnimationFrame), never by time; it stops when the page stops and never loops.",
+        "The names are a list in the page; under 600 px and with reduced motion the list wraps onto several lines and stands still, so every name can be read.",
+        "It moves at most one screen width over its whole passage; no stars or sparkles between names.",
+        "One line on the site."
+      ],
+      "reworks": [
+        "CO-03"
+      ],
+      "clear_of": {
+        "MO-03": "It moves only while the reader scrolls and never loops.",
+        "CN-05": "Only real names the owner gave; nothing added to fill the line."
+      }
+    },
+    {
+      "id": "move.motion.rolling-figure",
+      "area": "motion",
+      "label": "One sourced number whose digits roll into place",
+      "what": "One real number from the owner's proof rolls into place once, its digits turning up like a mechanical counter when it first comes into view, with its source in the same sentence.",
+      "intensity": "quiet",
+      "traits": {
+        "energy": 1,
+        "formality": 1,
+        "tradition": -1
+      },
+      "motion": "slide-stagger",
+      "needs": [
+        "figure"
+      ],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [
+        "move.motion.list-in-order"
+      ],
+      "generic": "A row of three or four big numbers with plus signs that count up from zero, figures nobody can check.",
+      "make_it_theirs": "The number is one claim from the owner's proof that has a source, and the source sits in the sentence next to it ('41 kitchens fitted since 2019, from the order book'). One number on the site.",
+      "rules": [
+        "The final number is written in the page as text; a script builds the rolling digit columns from it, hidden from screen readers, and the real number stays readable to them. With scripts off the number is simply there.",
+        "Only inside @media (prefers-reduced-motion: no-preference); with reduced motion the number is shown at once.",
+        "Rolls once, within 800 ms, when it first comes into view; never again.",
+        "Never 0 or a starting value written in the page, and never more than one rolling number."
+      ],
+      "reworks": [
+        "CO-05"
+      ],
+      "clear_of": {
+        "FN-03": "The final value is in the page itself, so previews, crawlers and slow phones see the real number.",
+        "CN-05": "A real figure with its source in the same sentence; never decoration."
+      }
+    },
+    {
+      "id": "move.motion.scroll-scene",
+      "area": "motion",
+      "label": "One short scene played by your scrolling",
+      "what": "In one section, scrolling plays a short sequence of three to six of the owner's real pictures (a piece being made, a place through a day), one after another in the same frame, then the page carries on as normal.",
+      "intensity": "loud",
+      "traits": {
+        "energy": 2,
+        "ornament": 1,
+        "tradition": 1
+      },
+      "motion": "scroll-linked",
+      "needs": [
+        "photo"
+      ],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [
+        "move.motion.crop-opens",
+        "move.motion.slower-layer",
+        "move.layout.hand-scrolled-row"
+      ],
+      "generic": "A pinned section where the wheel is taken over, the page zooms or slides sideways through it, and a library smooths every scroll.",
+      "make_it_theirs": "The frames are the owner's own pictures of one real thing changing over time, in the order it happened, each with a short caption in their words.",
+      "rules": [
+        "The frames sit in a sticky container at most 250vh tall; which frame shows is switched by a scroll-driven animation (animation-timeline: view()) or one IntersectionObserver. No library, no preventDefault on wheel or touch.",
+        "With reduced motion, and with scripts off where the script switches frames, the frames are shown as a plain row or grid with their captions.",
+        "It can be scrolled past at any speed; nothing is skipped or held back.",
+        "On phones the container is shorter (at most 180vh) and the frames fill the width."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "second-order:award-pinned-sideways": "The frames change in place in one frame; nothing slides sideways while the wheel turns.",
+        "second-order:award-scroll-hijack": "Native scrolling throughout; the wheel and touch are never taken over.",
+        "CO-09": "The scene holds real content and can be scrolled past at once."
+      }
+    },
+    {
+      "id": "move.interaction.drawn-underline",
+      "area": "interaction",
+      "label": "Links that draw their underline",
+      "what": "Links in the text are underlined at rest, and when the pointer or the keyboard reaches one, a second line draws across under it from left to right.",
+      "intensity": "quiet",
+      "traits": {
+        "ornament": 1,
+        "formality": 1,
+        "energy": 1
+      },
+      "motion": "hover-detail",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [],
+      "generic": "The stock underline that grows from the centre on every menu link, or links with no underline at all until hovered.",
+      "make_it_theirs": "The drawn line takes a form from the big idea (the route's line, a pencil stroke, a double rule for a ledger) in the palette's accent, and it is the same on every link.",
+      "rules": [
+        "Links stay underlined at rest (text-decoration with an underline offset), so they read as links without hovering.",
+        "The drawn line is a background-size transition, inside @media (prefers-reduced-motion: no-preference); with reduced motion it appears at once.",
+        "It works on :focus-visible exactly as on :hover.",
+        "Under 200 ms."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "CO-10": "The line sits on the link itself; nothing follows the cursor."
+      }
+    },
+    {
+      "id": "move.interaction.press",
+      "area": "interaction",
+      "label": "Buttons that give under a press",
+      "what": "Buttons dip slightly when pressed and come back, so a click feels like pressing something real.",
+      "intensity": "quiet",
+      "traits": {
+        "warmth": 1,
+        "energy": 1,
+        "formality": -1
+      },
+      "motion": "spring",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [],
+      "generic": "Buttons that pull toward the cursor as it comes near, or grow and glow on hover.",
+      "make_it_theirs": "The press takes the material of the big idea: a stamp going into paper, a key going down, a ticket being punched. It is a small shift of the shadow or border, never a bounce.",
+      "rules": [
+        "An :active state that moves the button 1 to 2 px and changes its shadow or border, under 120 ms, inside @media (prefers-reduced-motion: no-preference); with reduced motion only the colour changes.",
+        "No movement toward the cursor and no growing on hover.",
+        "Pressing with Enter or Space shows the same state."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "second-order:award-magnetic-buttons": "The button moves only when pressed, and only down into its own place; it never pulls toward the pointer.",
+        "CO-10": "Nothing reacts to where the cursor is."
+      }
+    },
+    {
+      "id": "move.interaction.focus-ring",
+      "area": "interaction",
+      "label": "A clear keyboard outline in the site's own shape",
+      "what": "When someone moves through the page with the keyboard, the outline around the current item is drawn in the site's own shape and colour, clearer than the browser's default.",
+      "intensity": "quiet",
+      "traits": {
+        "formality": 1,
+        "ornament": 1,
+        "density": -1
+      },
+      "motion": "none",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [],
+      "generic": "outline: none with nothing in its place, or the browser's default ring on a site that styles everything else.",
+      "make_it_theirs": "The ring follows the confirmed surface (square and double for a ruled look, offset and rounded for soft panels) in the palette's focus colour.",
+      "rules": [
+        ":focus-visible with an outline of at least 2 px and an outline-offset; never outline: none.",
+        "The ring reaches 3:1 against both the item and the ground around it.",
+        "The same ring on links, buttons, form fields and scrollable rows."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "CO-07": "The ring follows the confirmed radius scale; it is not a pill unless the item is."
+      }
+    },
+    {
+      "id": "move.interaction.cursor-label",
+      "area": "interaction",
+      "label": "A short label beside the cursor over chosen items",
+      "what": "Over the owner's project pictures only, a small label appears beside the normal cursor saying what a click does or holds ('Read the kitchen in Leith', 'See 12 photographs').",
+      "intensity": "medium",
+      "traits": {
+        "energy": 1,
+        "ornament": 1,
+        "formality": -1
+      },
+      "motion": "hover-detail",
+      "needs": [
+        "photo"
+      ],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [
+        "move.interaction.row-preview"
+      ],
+      "generic": "A dot or ring that replaces the cursor or trails behind it everywhere, growing over links.",
+      "make_it_theirs": "The words are specific to each item, taken from the owner's material (the project's place and year, the real number of photographs), never one 'View' for everything.",
+      "rules": [
+        "The system cursor always shows; never cursor: none.",
+        "Only inside @media (hover: hover) and (pointer: fine); on touch screens the same words are printed on the item itself.",
+        "Only over the chosen items; the label is hidden from screen readers because the link text already says the same.",
+        "It sits beside the pointer with transform and no easing lag, inside @media (prefers-reduced-motion: no-preference); with reduced motion it sits still in a corner of the item instead."
+      ],
+      "reworks": [
+        "CO-10"
+      ],
+      "clear_of": {
+        "second-order:award-trailing-cursor": "The real cursor stays; a label of words sits beside it over a few items only, with no lag and no blob.",
+        "second-order:award-image-trail": "Words only; no pictures are left behind the pointer."
+      }
+    },
+    {
+      "id": "move.interaction.row-preview",
+      "area": "interaction",
+      "label": "A list row that shows its picture",
+      "what": "Pointing at or tabbing to a row in the list of work shows that work's picture in a fixed spot beside the list; on phones the picture simply sits in the row.",
+      "intensity": "medium",
+      "traits": {
+        "energy": 1,
+        "density": 1,
+        "ornament": 1
+      },
+      "motion": "hover-detail",
+      "needs": [
+        "photo"
+      ],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [
+        "move.interaction.cursor-label"
+      ],
+      "generic": "A picture that follows the cursor around the list, or a trail of pictures left behind the pointer.",
+      "make_it_theirs": "Each row's picture is the real picture of that work, and the fixed spot is placed by the big idea (the picture beside a catalogue entry, the window on a route).",
+      "rules": [
+        "The preview appears in one fixed place, never following the cursor.",
+        "It works on :focus-within for keyboard users.",
+        "Under 760 px, or on touch screens (hover: none), each row shows its picture inline; nothing depends on hovering.",
+        "A short cross-fade only inside @media (prefers-reduced-motion: no-preference); with reduced motion the picture swaps at once.",
+        "Pictures have width and height set and load lazily, so the list never jumps."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "second-order:award-image-trail": "One picture in one fixed spot; nothing trails the pointer.",
+        "CO-10": "The preview stays in its place; nothing follows the cursor."
+      }
+    },
+    {
+      "id": "move.interaction.open-in-place",
+      "area": "interaction",
+      "label": "Entries that open where they are",
+      "what": "Each entry in a list (a project, a service, a question) opens in place to show its detail, and closes again, without leaving the page.",
+      "intensity": "quiet",
+      "traits": {
+        "density": 1,
+        "formality": 1,
+        "ornament": -1
+      },
+      "motion": "none",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [],
+      "generic": "An accordion with a plus in a circle on every row, or a pop-up window for each project.",
+      "make_it_theirs": "The closed entry already shows the fact that matters most in the owner's material (the year and the client, the dish and its price), so the list is useful even closed.",
+      "rules": [
+        "Built with details and summary, so it works with scripts off and with the keyboard.",
+        "Opens at once, with no animation.",
+        "The opened content is in the page, so find-in-page and search engines can reach it."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "CO-14": "It is how the owner's own content is organised, not an added feature."
+      }
+    },
+    {
+      "id": "move.interaction.select-address",
+      "area": "interaction",
+      "label": "An email address that selects in one click",
+      "what": "The email address is written out in full, large enough to read, and one click selects the whole address so it can be copied, next to a plain link that opens an email.",
+      "intensity": "quiet",
+      "traits": {
+        "formality": 1,
+        "ornament": -1,
+        "warmth": 1
+      },
+      "motion": "none",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [],
+      "generic": "A 'copy email' button that flashes 'Copied!' in a pop-up.",
+      "make_it_theirs": "The address sits where the big idea puts its contact (the box office of a programme, the last stop of a route, the back of the sleeve), written plainly as the owner's real address.",
+      "rules": [
+        "user-select: all on the written address; a separate mailto link beside it; no clipboard script and no copy button.",
+        "It wraps on phones (overflow-wrap: anywhere) and never runs off the screen.",
+        "Set at a size that reads at arm's length on a phone, at least 20 px."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "CO-14": "No copy button and no clipboard script; selecting is the browser's own behaviour."
+      }
+    },
+    {
+      "id": "move.interaction.phone-menu",
+      "area": "interaction",
+      "label": "A phone menu designed as its own page",
+      "what": "On phones, the menu opens as a full page set in the site's own type, with the sections listed large and the contact at the bottom, instead of a stock drop-down.",
+      "intensity": "medium",
+      "traits": {
+        "energy": 1,
+        "ornament": 1,
+        "density": -1
+      },
+      "motion": "none",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [],
+      "generic": "A three-line icon that turns into an X and slides out a drawer over a blurred page.",
+      "make_it_theirs": "The open menu takes the big idea's form (the issue's contents page, the timetable's stops, the programme's running order) with the owner's own section titles and their real contact route at the bottom.",
+      "rules": [
+        "A button with aria-expanded and aria-controls; the menu is a list of links in the page. With scripts off the links show in the header instead of a hidden menu.",
+        "Opens at once, with no animation; focus moves into the menu and Escape closes it.",
+        "Tap targets at least 44 px tall; text at least 18 px."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "IN-01": "The menu takes the confirmed direction's look; never a blurred drawer.",
+        "CO-04": "No frosted glass behind the menu; it sits on the palette's own ground."
+      }
+    },
+    {
+      "id": "move.interaction.before-after",
+      "area": "interaction",
+      "label": "A before and after you slide between",
+      "what": "One pair of the owner's pictures (before and after, sketch and finished, raw and done) sits in one frame with a handle the visitor slides to move between them.",
+      "intensity": "medium",
+      "traits": {
+        "energy": 1,
+        "warmth": 1,
+        "tradition": 1
+      },
+      "motion": "none",
+      "needs": [
+        "photo"
+      ],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [],
+      "generic": "A before and after of stock photographs, or one that slides back and forth by itself.",
+      "make_it_theirs": "Only for a real pair from the owner's work, and each side is labelled in their words with what changed.",
+      "rules": [
+        "Built on a native range input, so keyboard and screen readers can use it; the input moves a clip-path on the top picture, which follows the hand and never moves by itself.",
+        "With scripts off the two pictures sit side by side with their labels.",
+        "The handle is at least 44 px tall and works by touch on phones."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "CN-05": "Two real pictures of one real change, labelled honestly."
+      }
+    },
+    {
+      "id": "move.imagery.shape-window",
+      "area": "imagery",
+      "label": "Pictures seen through one shape from their world",
+      "what": "The owner's photographs are cut to one shape taken from their world (the arch of their building's window, the notched edge of a ticket, the outline of their tool), the same shape on every picture.",
+      "intensity": "medium",
+      "traits": {
+        "ornament": 2,
+        "warmth": 1,
+        "tradition": 1
+      },
+      "motion": "none",
+      "needs": [
+        "photo"
+      ],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [],
+      "generic": "Random blob shapes and wavy masks, or round portraits with a gradient ring.",
+      "make_it_theirs": "The shape comes from something named in the owner's answers or references, drawn once as an outline, and its meaning can be said in one sentence ('the arch of the bakery's front window').",
+      "rules": [
+        "clip-path with a path or an SVG mask; the shape never cuts through a face or the subject of the picture.",
+        "Where clip-path is not supported the picture shows as a rectangle and nothing is lost.",
+        "One shape on the site, used at no more than two sizes."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "CO-07": "One meaningful shape, never pills or blobs on everything.",
+        "CO-04": "Flat cut edges; no glow, blur or blob behind the pictures."
+      }
+    },
+    {
+      "id": "move.imagery.duotone",
+      "area": "imagery",
+      "label": "Photographs printed in two of the site's colours",
+      "what": "The owner's photographs are printed in two of the site's own colours, so pictures from different phones and years look like one set.",
+      "intensity": "medium",
+      "traits": {
+        "ornament": 1,
+        "formality": 1,
+        "energy": 1
+      },
+      "motion": "none",
+      "needs": [
+        "photo"
+      ],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [
+        "move.imagery.print-texture"
+      ],
+      "generic": "A pink and purple filter laid over stock photographs.",
+      "make_it_theirs": "The two colours are the palette's own (text and accent, or text and ground), which already come from the owner's world. The owner's portrait may stay in full colour as the one exception when their face matters.",
+      "rules": [
+        "Done with an SVG colour-matrix filter or a blend mode on a coloured wrapper; the original image files stay untouched.",
+        "Check every treated picture: screenshots of work, faces and food stay readable and appetising, otherwise that picture stays in full colour.",
+        "Alt text describes the picture, not the treatment."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "CL-03": "The two colours come from the confirmed palette, never stock indigo or violet.",
+        "CL-01": "No neon pair and no glow."
+      }
+    },
+    {
+      "id": "move.imagery.print-texture",
+      "area": "imagery",
+      "label": "A print texture on the photographs only",
+      "what": "The owner's photographs carry a fine print texture (tiny printed dots, or the look of newspaper or a screen-printed poster) as if printed, while the rest of the page stays clean.",
+      "intensity": "medium",
+      "traits": {
+        "ornament": 2,
+        "tradition": -1,
+        "warmth": 1
+      },
+      "motion": "none",
+      "needs": [
+        "photo"
+      ],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [
+        "move.imagery.duotone"
+      ],
+      "generic": "Film grain or noise laid over the whole page, often moving.",
+      "make_it_theirs": "The texture names the printing of the big idea's format (newspaper dots for an issue, a screen-printed look for a poster, a photocopy look for a notebook), and it sits on the owner's photographs only.",
+      "rules": [
+        "The texture is applied to each picture's own wrapper, never to the body or a fixed layer over the page; a small dot pattern made with radial-gradient, or one small texture image.",
+        "Never on text, never on screenshots where it would blur the detail, never animated.",
+        "With the texture off, the pictures are unchanged; it is decoration on top only."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "second-order:award-grain-overlay": "Texture on the photographs only, still; never a layer over the whole page.",
+        "MO-04": "The page itself carries no grain or noise; only the pictures are printed."
+      }
+    },
+    {
+      "id": "move.imagery.wall-labels",
+      "area": "imagery",
+      "label": "Captions set like gallery wall labels",
+      "what": "Every picture has a short label like one on a gallery wall: what it is, where, when, and who made it, set in a small, careful block beside or under it.",
+      "intensity": "quiet",
+      "traits": {
+        "formality": 2,
+        "tradition": -1,
+        "ornament": -1
+      },
+      "motion": "none",
+      "needs": [
+        "photo"
+      ],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [],
+      "generic": "No captions at all, or captions that say only 'Project image'.",
+      "make_it_theirs": "Each label holds real facts from the owner's answers and files: the place, the year, the client, the photographer. A fact nobody gave is left out, never guessed.",
+      "rules": [
+        "A figure with a figcaption, in the body face, at least 14 px.",
+        "The label is next to its picture at every width; under 600 px it sits under the picture.",
+        "Alt text says what the picture shows; the label adds the facts."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "CN-05": "Labels hold real facts only; no made-up 'FIG. 01' or catalogue codes.",
+        "TY-02": "Labels are in the body face at a readable size, never small tracked uppercase mono."
+      }
+    },
+    {
+      "id": "move.imagery.word-as-picture",
+      "area": "imagery",
+      "label": "A word set as the picture",
+      "what": "Where a section would hold a picture and the owner has none, one real word (a dish, a street, a material, a year) is set large in the heading face and fills the picture's place like a poster.",
+      "intensity": "medium",
+      "traits": {
+        "energy": 1,
+        "ornament": 1,
+        "tradition": 1
+      },
+      "motion": "none",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [
+        "move.type.cropped-word"
+      ],
+      "generic": "A stock photograph, a made-up illustration or a row of emoji standing in for pictures the owner never had.",
+      "make_it_theirs": "The word comes from the owner's material for that section (the name of their bestselling loaf, the street of their workshop), never a slogan or a mood word.",
+      "rules": [
+        "Real text in the confirmed heading face, sized with clamp() to fill the picture's space; the section's normal heading stays.",
+        "One or two places on the site at most.",
+        "It never makes the page scroll sideways; at 390 px it fits or wraps at a word break."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "CO-08": "A real word set in type stands in for the picture; never emoji or a stock icon set.",
+        "CN-03": "The section keeps its content; the word fills only the picture's place."
+      }
+    },
+    {
+      "id": "move.imagery.measured-drawing",
+      "area": "imagery",
+      "label": "A small line drawing of something real",
+      "what": "One small drawing in fine lines shows something real from the owner's world (the plan of their shop, the route they named, the section through their product, the order of their process), drawn once for this site.",
+      "intensity": "quiet",
+      "traits": {
+        "formality": 1,
+        "tradition": -1,
+        "ornament": 1
+      },
+      "motion": "none",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [
+        "move.imagery.drawn-diagram"
+      ],
+      "generic": "A generic icon set or a stock illustration of people at laptops; a 'FIG. 01' diagram of nothing in particular.",
+      "make_it_theirs": "Everything drawn comes from facts the owner gave (real rooms, real stops, real stages, real sizes). With too few facts to draw it honestly, this detail is skipped and a spare takes its place.",
+      "rules": [
+        "An inline SVG in the palette's text colour with one accent, lines of one or two weights, with a title and a short description for screen readers.",
+        "Readable at 390 px: at most about twelve labels, each at least 14 px.",
+        "Still; it is shown complete."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "CN-05": "Drawn from the owner's real facts, never decoration posing as data.",
+        "CO-08": "Drawn for this site from real things, never a stock icon set."
+      }
+    },
+    {
+      "id": "move.imagery.drawn-diagram",
+      "area": "imagery",
+      "label": "A diagram of the real work that draws itself as you scroll",
+      "what": "One diagram of the owner's real work (a route, a process, a plan, a timeline of real years) draws its lines as the reader scrolls through it, and stays complete once drawn.",
+      "intensity": "medium",
+      "traits": {
+        "energy": 1,
+        "formality": 1,
+        "tradition": 1
+      },
+      "motion": "scroll-linked",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [
+        "move.imagery.measured-drawing"
+      ],
+      "generic": "Lines that draw themselves on every icon and divider, or a 'how it works' diagram of three circles and two arrows that fits any business.",
+      "make_it_theirs": "Everything drawn comes from facts the owner gave (the stops of their route, the stages of their process, the years of their work). With too few facts to draw it honestly, this detail is skipped and a spare takes its place.",
+      "rules": [
+        "An inline SVG whose paths are drawn with stroke-dashoffset driven by a scroll-driven animation (animation-timeline: view()), inside @supports and @media (prefers-reduced-motion: no-preference); everywhere else, and with reduced motion, it is shown complete.",
+        "The labels are real text, visible from the start; only the lines draw.",
+        "One diagram on the site; readable at 390 px with at most about twelve labels."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "CN-05": "Every line and label is a real fact from the owner, never decoration posing as data.",
+        "MO-03": "It draws once with the reader's scrolling and never loops."
+      }
+    },
+    {
+      "id": "move.imagery.contact-sheet",
+      "area": "imagery",
+      "label": "A set of photographs shown as a contact sheet",
+      "what": "A set of the owner's photographs is shown like a photographer's contact sheet: small frames in the order they were taken, the chosen ones marked, and one of them shown large.",
+      "intensity": "medium",
+      "traits": {
+        "density": 2,
+        "tradition": -1,
+        "formality": 1
+      },
+      "motion": "none",
+      "needs": [
+        "photo"
+      ],
+      "site_types": [
+        "personal",
+        "business",
+        "other"
+      ],
+      "avoid_with": [],
+      "generic": "A masonry wall of thumbnails that zoom on hover and open in a dark lightbox; for a photographer, a camera viewfinder over everything.",
+      "make_it_theirs": "The frames are the owner's own pictures from one real shoot or project, in their real order, and the marked ones are the pictures they chose to show.",
+      "rules": [
+        "A grid of small images with width and height set, loaded lazily; each small frame links to its large version or opens it in place with details and summary.",
+        "The marks are drawn on (a circle or a cross, in the palette's accent) and explained in words for screen readers.",
+        "On phones the sheet becomes three frames across, still in order."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "LA-04": "Small frames in real order with chosen ones marked, never a grid of identical cards.",
+        "CO-10": "Nothing zooms toward or follows the cursor."
+      }
+    },
+    {
+      "id": "move.imagery.at-work-portrait",
+      "area": "imagery",
+      "label": "The owner at work, never a headshot in a circle",
+      "what": "If the site shows the owner, it shows them doing the work or in the place they named, cropped tightly like a documentary photograph, rather than a smiling headshot in a circle.",
+      "intensity": "quiet",
+      "traits": {
+        "warmth": 2,
+        "formality": -1,
+        "ornament": -1
+      },
+      "motion": "none",
+      "needs": [
+        "photo"
+      ],
+      "site_types": [
+        "personal",
+        "business"
+      ],
+      "avoid_with": [],
+      "generic": "A round headshot with a gradient ring and a waving hand next to 'Hi, I'm'.",
+      "make_it_theirs": "Use the owner's own photograph that shows them working or in their place. If they have only a headshot, crop it to a tall narrow frame set beside their own words, never a circle.",
+      "rules": [
+        "A tall crop (about 4:5 or narrower) with object-position on the face or hands; width and height set.",
+        "Alt text says who it is and what they are doing.",
+        "On phones it sits after the opening words, never pushing them off the first screen."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "CP-03": "The picture introduces the owner; no 'Hi, I'm' line comes with it.",
+        "CO-08": "No waving hand or emoji next to the portrait."
+      }
+    },
+    {
+      "id": "move.imagery.detail-blowup",
+      "area": "imagery",
+      "label": "One photograph blown up to its detail",
+      "what": "One of the owner's photographs is shown so large that only a detail of it fills the screen (the weave of the cloth, the grain of the wood, the brush mark), with the whole picture small beside it.",
+      "intensity": "loud",
+      "traits": {
+        "energy": 2,
+        "ornament": 1,
+        "density": -1
+      },
+      "motion": "none",
+      "needs": [
+        "photo"
+      ],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [
+        "move.layout.full-bleed-moment"
+      ],
+      "generic": "A full-screen stock photograph behind the first screen with a dark layer over it.",
+      "make_it_theirs": "The detail is the part of the owner's own photograph that shows their skill closest (a seam, a joint, a line of code on their real screen, the crumb of their bread), and the whole picture beside it shows where it comes from.",
+      "rules": [
+        "Uses a high-resolution version of the owner's own photograph (no upscaling past its real size); object-fit: cover with an object-position on the detail.",
+        "The whole picture is shown small beside or under it, with a label.",
+        "Text never sits on the detail; it sits on the page ground.",
+        "Once on the site."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "LA-02": "It is one section's picture, never the stock first screen with a dimmed photograph behind the name."
+      }
+    },
+    {
+      "id": "move.finish.selection",
+      "area": "finish",
+      "label": "Text selection in the site's own colours",
+      "what": "When a visitor selects text, it is highlighted in the site's own colours instead of the browser's default blue.",
+      "intensity": "quiet",
+      "traits": {
+        "ornament": 1,
+        "formality": 1
+      },
+      "motion": "none",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [],
+      "generic": "A neon or gradient selection colour that matches nothing else on the site.",
+      "make_it_theirs": "The colour is the palette's accent with its on-accent text colour, the same colours the owner's world gave the rest of the site.",
+      "rules": [
+        "::selection with background-color and color taken from the tokens; the pair reaches 4.5:1.",
+        "The same on every page."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "CL-01": "Colours from the confirmed palette; never a neon accent."
+      }
+    },
+    {
+      "id": "move.finish.favicon",
+      "area": "finish",
+      "label": "A small browser-tab mark drawn from the idea",
+      "what": "The little picture in the browser tab is a small mark drawn from the site's big idea and the owner's world, instead of a default logo or initials in a badge.",
+      "intensity": "quiet",
+      "traits": {
+        "ornament": 1,
+        "warmth": 1
+      },
+      "motion": "none",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [],
+      "generic": "Two initials in a rounded square, or the framework's default icon.",
+      "make_it_theirs": "A simple mark drawn from the big idea and the owner's material (the shape of their window, the first stop of the route, the stamp of their trade), in the palette's colours. Their real logo, when they have one, comes first.",
+      "rules": [
+        "An SVG favicon file (a real file, never a data address with text inside) plus a 32 px PNG and a 180 px apple-touch-icon; it must read at 16 px.",
+        "Never two or three initials in a badge; when the only real mark is the name, use its first letter in the heading face with no badge."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "CO-13": "A drawn mark from the owner's world, never initials in a badge or a '.dev' mark."
+      }
+    },
+    {
+      "id": "move.finish.not-found-page",
+      "area": "finish",
+      "label": "A designed page for broken links",
+      "what": "A page for addresses that do not exist, written in the site's own voice and type, that points back to the main sections.",
+      "intensity": "quiet",
+      "traits": {
+        "warmth": 1,
+        "formality": -1
+      },
+      "motion": "none",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [],
+      "generic": "An astronaut lost in space, a glitching '404' animation, or the host's default error page.",
+      "make_it_theirs": "It uses the big idea's frame once, in plain words (a page missing from the issue, a stop not on the route), and lists the owner's real sections.",
+      "rules": [
+        "404.html at the site root, with the same styles and navigation as the rest.",
+        "One plain line saying the page is not here, then the links; no jokes on every line."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "CP-11": "One plain line in the idea's frame, then the real sections; no pun on every line.",
+        "MO-03": "No glitch or looping animation."
+      }
+    },
+    {
+      "id": "move.finish.print-sheet",
+      "area": "finish",
+      "label": "A page that prints cleanly",
+      "what": "If someone prints the page or saves it as a PDF, it comes out as a clean document: no menu, link addresses written out, pictures sized to the page.",
+      "intensity": "quiet",
+      "traits": {
+        "formality": 2,
+        "ornament": -1
+      },
+      "motion": "none",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [],
+      "generic": "A 'Print my CV' button that nobody asked for.",
+      "make_it_theirs": "The printed version follows the big idea's printed form where it has one (an issue prints with page numbers, a timetable on one sheet) and keeps the owner's contact details at the top.",
+      "rules": [
+        "@media print: hide navigation and interactive parts, show the addresses of outside links after their text, avoid breaking inside entries (break-inside: avoid).",
+        "No print button is added."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "CO-14": "Print styles only; no print button is added."
+      }
+    },
+    {
+      "id": "move.finish.colophon",
+      "area": "finish",
+      "label": "A closing note naming the type and the pictures",
+      "what": "At the very end, a short note says which typefaces the site is set in and who took the photographs, like the note at the back of a well-made book.",
+      "intensity": "quiet",
+      "traits": {
+        "formality": 1,
+        "tradition": -1
+      },
+      "motion": "none",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [],
+      "generic": "'Built with love and coffee', or a copyright line with the owner's role after a dot.",
+      "make_it_theirs": "It names the real fonts of the confirmed direction with their designers, the owner's photographer if they named one, and the place the work is done, in one or two plain sentences.",
+      "rules": [
+        "Facts only; fonts named exactly as in the confirmed type option.",
+        "Never phrased as 'made with', 'built with' or 'designed in'; say 'Set in' and 'Photographs by'.",
+        "In the body face, at least 14 px."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "CO-12": "A note of real facts, never a 'made with' line or a punny sign-off."
+      }
+    },
+    {
+      "id": "move.finish.landing-anchors",
+      "area": "finish",
+      "label": "Jump links that land cleanly",
+      "what": "When a link jumps to a part of the page, the part lands with its title in clear view below the header, and a small mark beside the title shows where you landed.",
+      "intensity": "quiet",
+      "traits": {
+        "formality": 1,
+        "density": -1
+      },
+      "motion": "none",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [],
+      "generic": "Smooth scrolling forced on every visitor, and titles hidden under a sticky header after a jump.",
+      "make_it_theirs": "The landing mark takes the big idea's form (a stop marker, a page corner, a pencil tick) in the palette's accent.",
+      "rules": [
+        "scroll-margin-top on every section equal to the header height plus a little space.",
+        "A :target style on the section title adds the mark; no animation.",
+        "No smooth scrolling is added; the jump is the browser's own."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "second-order:award-scroll-hijack": "The jump is the browser's own; nothing smooths or takes over scrolling."
+      }
+    },
+    {
+      "id": "move.finish.reserved-pictures",
+      "area": "finish",
+      "label": "Pictures that keep their place while loading",
+      "what": "Every photograph keeps its exact space while it loads, filled with a flat colour taken from the picture itself, so the page never jumps.",
+      "intensity": "quiet",
+      "traits": {
+        "formality": 1,
+        "ornament": -1
+      },
+      "motion": "none",
+      "needs": [
+        "photo"
+      ],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [],
+      "generic": "Shimmering grey skeleton boxes and spinners, or pictures that push the text down as they arrive.",
+      "make_it_theirs": "Each placeholder colour is sampled from that photograph of the owner's (its main colour), so the page shows the right colours before the pictures arrive.",
+      "rules": [
+        "width and height on every img, or aspect-ratio on its wrapper; the background-color of the wrapper is the sampled colour.",
+        "loading=lazy below the first screen and decoding=async; the first picture loads eagerly.",
+        "No animated shimmer."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "MO-03": "No looping shimmer; the placeholder is a flat colour."
+      }
+    },
+    {
+      "id": "move.finish.share-card",
+      "area": "finish",
+      "label": "A share picture designed like the first screen",
+      "what": "When the link is shared in a chat or a post, the preview picture is a designed card in the site's type and colours, with the owner's name and what they do.",
+      "intensity": "quiet",
+      "traits": {
+        "formality": 1,
+        "ornament": 1
+      },
+      "motion": "none",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [],
+      "generic": "A screenshot of the first screen, the framework's default share image, or no share picture at all.",
+      "make_it_theirs": "The card is set from the big idea's first screen (the issue's cover, the poster, the box lid) with the owner's real name and line.",
+      "rules": [
+        "og:image at 1200 by 630 px, saved as a PNG or JPEG file and made once (build it as a small page and capture it with the skill's screenshot script); og:title and og:description match the page.",
+        "Text on the card at least 48 px tall at full size so it reads in a small preview."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "ME-03": "A real share picture and description, made for this site."
+      }
+    },
+    {
+      "id": "move.finish.closing-composition",
+      "area": "finish",
+      "label": "A designed end to the page",
+      "what": "The page ends with a closing composition of its own (the last stop of the route, the back cover of the issue, the final score) that holds the way to reach the owner, instead of a strip of icons.",
+      "intensity": "medium",
+      "traits": {
+        "energy": 1,
+        "ornament": 1,
+        "warmth": 1
+      },
+      "motion": "none",
+      "needs": [],
+      "site_types": [
+        "personal",
+        "business",
+        "product",
+        "other"
+      ],
+      "avoid_with": [],
+      "generic": "The owner's name stretched huge across the footer, a 'Let's build something' line above it, and social icons in circles.",
+      "make_it_theirs": "The end takes the big idea's natural ending and the owner's real contact route and place, plus one line in their own words if they gave one.",
+      "rules": [
+        "The contact route is plain text and links, readable at once.",
+        "No giant name and no closing slogan.",
+        "On phones it is one column with the contact first."
+      ],
+      "reworks": [],
+      "clear_of": {
+        "second-order:award-giant-footer-name": "No giant name; the ending is the idea's own and the contact route.",
+        "CP-01": "No 'let's build something' line.",
+        "CO-12": "No formula footer line."
+      }
+    }
+  ]
+}

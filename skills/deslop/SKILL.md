@@ -1,24 +1,24 @@
 ---
 name: deslop
-description: Use when someone wants an existing website to stop looking AI-generated, generic or like everyone else's - de-slop (or "de-slob") a portfolio, company site, landing page or product page, "make it look less like Claude built it", "my site looks like a template", "give my site its own personality", or an audit of what gives a site away. Audits the site against a counted list of AI giveaways, runs a short taste quiz and moodboard stepper with the owner, explores outside references, then rebuilds the look and the words while keeping what is really theirs. Not for building a new site from nothing, and not for documents or slide decks.
+description: Use when someone wants an existing website to stop looking AI-generated, generic or like everyone else's - de-slop (or "de-slob") a portfolio, company site, landing page or product page, "make it look less like Claude built it", "my site looks like a template", "give my site its own personality", or an audit of what gives a site away. Audits the site against a counted list of AI giveaways, runs a short taste quiz and moodboard stepper with the owner, explores outside references, then rebuilds the look and the words while keeping what is really theirs, then adds a craft pass judged on the Awwwards criteria. Not for building a new site from nothing, and not for documents or slide decks.
 ---
 
 # De-slop a website
 
-This skill takes an existing website that looks like every other AI-built one and rebuilds it around its owner. It counts the giveaways, learns the owner's taste and facts, and lets a script draw the options the owner then chooses from. The result keeps every true fact and everything that is really theirs.
+This skill takes an existing website that looks like every other AI-built one and rebuilds it around its owner. It counts the giveaways, learns the owner's taste and facts, and lets a script draw the options the owner then chooses from. Then it adds a craft pass without asking anything more: a big idea and a few details drawn from the owner's quiz, built by Claude and judged by a reviewer who did not build them. The result keeps every true fact and everything that is really theirs.
 
 | Mode | When | Steps | Stop |
 |---|---|---|---|
-| Full | "Fix it", "de-slop it", or nothing else said | 1 to 9 | after step 9 |
+| Full | "Fix it", "de-slop it", or nothing else said | 1 to 10 | after step 10 |
 | Audit only | They ask what gives the site away, or say not to change anything | 1 | after the audit report at the end of step 1; write nothing outside `.deslop/` |
 | Directions only | They want to see options first | 1, 2, 4, 5, 6 | after step 6, confirmed or not; step 3 is left out, because nothing on the site changes in this mode |
 
 ## Seven rules
 
-1. **Never choose a font, colour or layout yourself.** Every such choice comes out of `draw.py`. Left alone, a model picks the same "fresh" option for everyone, and that is the problem being fixed.
+1. **Never choose a font, colour, layout, big idea or detail yourself.** Every such option comes out of `draw.py` or `craft.py`. Left alone, a model picks the same "fresh" option for everyone, and that is the problem being fixed.
 2. **Never state a fact, number or name the owner did not supply.** Cut the element that needs it and list the gap in `.deslop/needs-you.md`.
 3. **Keep what is already theirs,** and keep brand locks (`must_keep`, `keep_axes` and `locks` in `intake.json`).
-4. **Stay inside the intensity budget.** One strong idea with quiet parts around it, as the draw set it.
+4. **Stay inside the budgets:** the direction's intensity budget, then the craft step's own limits. One strong idea with quiet parts around it, as the draws set them.
 5. **References teach principles and are never copied:** no images, text, logo or exact layout from them.
 6. **Do not report the work as finished until GATE 3 passes.**
 7. **The owner leads.** Follow their structure exactly, build from their references and brief, and say what was taken from each reference.
@@ -36,9 +36,10 @@ This skill takes an existing website that looks like every other AI-built one an
 - A valid file counts as the owner's answer, and that part of the stepper is not opened again. This is how test and automated runs supply answers, and how a stopped run continues: go on at the first step whose file is missing, and never record `facts-before.json` or `audit.json` again once editing has begun. If the files are from an older, finished run, ask the owner whether they still hold.
 - **`intake.json` is there:** skip the page in step 2. If `taste.json` is missing, make it as step 2 says.
 - **`picks.json` is there:** skip the page in step 6. Never start `stepper.py --stage boards` without the matching `cards.json`: it draws new boards and deletes the picks. Step 6 has the commands.
+- **`craft.json` is there:** with `"status": "done"`, step 8 is done: go on at step 9. With `"status": "drawn"`, continue at 8c (`references/craft.md`, Picking up a stopped run, says where exactly). Never draw it again: `draw` refuses, and `--again` throws the progress away.
 - Supplied picks are reactions, not a yes to the result. Confirm the direction only if the owner's files or message say they confirm it.
 
-## The nine steps
+## The ten steps
 
 ### 1. Capture
 
@@ -57,7 +58,7 @@ python3 "<skill>/scripts/content_check.py" snapshot "<site>" --out "<site>/.desl
 python3 "<skill>/scripts/slop_scan.py" "<site>" --site-type <T> --out "<site>/.deslop/audit.json" --inventory "<site>/.deslop/inventory.json"
 ```
 
-`content_check.py` reads HTML files only. In a component project, also list every fact, link and contact detail in the source in `.deslop/facts-source.md`, to check by hand in step 8.
+`content_check.py` reads HTML files only. In a component project, also list every fact, link and contact detail in the source in `.deslop/facts-source.md`, to check by hand in step 9.
 
 **Audit only:** write `.deslop/report.md` in plain words, with the parts of `assets/report-template.md` that apply, give the owner the same in the chat, and stop here. Order it broken first, then words, then look. Give each finding its file and line from `audit.json`, in the chat answer too (for example `index.html:27`), and say why it reads as generated (`references/catalogue.md`). Say what looks like the owner's own and should stay.
 
@@ -156,35 +157,69 @@ Read `references/rebuild.md`, `references/copy.md` and `references/directions.md
 
 Leave locks and kept elements alone. Add to `.deslop/decision-log.md`: the seed, each pick with the board and reference it came from, the final colours with their contrast, and every giveaway the owner chose to keep, with the reason (two at most).
 
-### 8. Verify
+Then run the three commands of step 9 once, without `--craft`, and fix until all three exit 0. Step 8 builds on that page.
 
-Follow "Verify (GATE 3)" and "Judgement checks" in `references/rebuild.md`. The three commands:
+### 8. Craft
+
+Full mode only. The owner is asked nothing and no page opens: their quiz, their answers and the confirmed direction already say enough. Read `references/craft.md` first. Start only when the three commands of step 9 have passed once on the rebuilt site (end of step 7).
+
+**8a. Keep the rebuilt site.** In a command of its own, before the first craft edit:
+
+`python3 "<skill>/scripts/content_check.py" backup "<site>" --to "<site>/.deslop/before-craft"`
+
+It must exit 0. It is the way back if the owner says "undo the craft step".
+
+**8b. Draw.**
+
+`python3 "<skill>/scripts/craft.py" draw --dir "<site>/.deslop" --site "<site>" --out "<site>/.deslop/craft.json"`
+
+It writes three big ideas ranked by fit, the details to build (calm 3, balanced 5, bold 7, of which 0, 1 or 2 are loud, only for an owner whose quiz leans lively or experimental) and two spares. Print their full entries with `python3 "<skill>/scripts/craft.py" show --craft "<site>/.deslop/craft.json"`. Exit 2 names the file and field to fix. Never draw again because you dislike the draw, and never build an idea or a detail that was not drawn.
+
+**8c. Two first screens, one judge.** Fill the first two big ideas with the owner's anchors, proof, signature and references, and build the first screen of each as `.deslop/craft-trials/a.html` and `b.html` (a temporary route or story in a framework project). A reviewer who did not build them, a subagent when the tool allows one, picks the stronger from screenshots at 1440 and 390 px, with the prompt in `references/craft.md`. Record the answer in `concept_pick`. If both read as generic, the third idea is tried once.
+
+**8d. Build.** Carry the chosen idea through the site: the first screen as judged, one section built fully around it, a light thread through the rest. Build every drawn detail by its `make_it_theirs` rule and clear of its `generic` form, and record `built`, `where`, `tied_to` and `differs_from_generic`, or `skipped` with a reason and a spare in its place. The confirmed fonts, colours, layout, surface, imagery and motion stay; facts stay; labels stay plain (CP-11). Delete `.deslop/craft-trials/` when done.
+
+**8e. Fresh-eyes review, twice.** A reviewer who did not build the page scores design, usability, creativity and content from 1 to 10 on screenshots of the first screen and two sections at 1440 and 390 px, and names the three weakest spots. Fix those three inside the drawn idea and details, then a new reviewer scores again. Record both rounds in `review` and set `status` to `"done"`. The target is 7 or more on each; a score still under 7 is flagged in the report with what would lift it.
+
+**8f. What the owner can say afterwards.** Nothing is asked and the run does not wait. The report and the closing message say what the craft step added, and that the owner can say "tone it down" (loud details go first, then moving ones, the idea stays) or "undo the craft step" (the site goes back to `.deslop/before-craft/`). `references/craft.md` says how to do each.
+
+### 9. Verify
+
+Follow "Verify (GATE 3)" and "Judgement checks" in `references/rebuild.md`. The four commands:
 
 ```
-python3 "<skill>/scripts/slop_scan.py" "<site>" --site-type <T> --locks "<site>/.deslop/intake.json" --out "<site>/.deslop/audit-after.json" --fail-on tell
+python3 "<skill>/scripts/slop_scan.py" "<site>" --site-type <T> --locks "<site>/.deslop/intake.json" --craft "<site>/.deslop/craft.json" --out "<site>/.deslop/audit-after.json" --fail-on tell
 python3 "<skill>/scripts/content_check.py" compare "<site>/.deslop/facts-before.json" "<site>" --intake "<site>/.deslop/intake.json" --audit "<site>/.deslop/audit.json" --out "<site>/.deslop/content-check.json"
 python3 "<skill>/scripts/content_check.py" look "<site>/.deslop/direction.json" "<site>" --out "<site>/.deslop/look-check.json"
+python3 "<skill>/scripts/craft.py" verify "<site>" --craft "<site>/.deslop/craft.json"
 ```
 
+Before step 8, and after the owner undoes the craft step, run the first three without `--craft` and leave out the fourth.
+
 > **GATE 3.** The run is finished only when all of these hold. If one fails, fix it and check again.
-> - The scan exits 0. Two exceptions: a tell the owner chose to keep, written in the decision log (two at most), and ME-03 when only the share image is missing and it is listed in `needs-you.md`. Nothing else broken is left. Three soft signs at most.
+> - The scan exits 0. Two exceptions: a tell the owner chose to keep, written in the decision log (two at most), and ME-03 when only the share image is missing and it is listed in `needs-you.md`. Nothing else broken is left. Three soft signs at most. A finding reworked by a built craft detail is marked `reworked` and not counted, two at most; the report names each one with how it differs from the generic version.
 > - The comparison exits 0: nothing lost, nothing invented. One exception: a link, email or phone that stood only in a section the owner cut (`cut` in `intake.structure`). Name each one in the report, with its section.
 > - The look check exits 0: the corners, shadow and gradient the owner confirmed are on the site. Look at the rebuilt pages too: the check reads all styles, also those of pages left alone.
-> - The page works at 390, 768 and 1440 px wide.
+> - `craft.py verify` exits 0: both review rounds recorded, every drawn detail built or skipped with a reason, no trials left, all movement inside `prefers-reduced-motion: no-preference`, nothing looping, no scroll library or wheel takeover, the cursor never hidden, no text hidden without a script to show it, and the site's own scripts at most 30 KB larger than in `.deslop/before-craft/`. Exit 1 prints each problem as `file:line rule: say`.
+> - The page works at 390, 768 and 1440 px wide, also with scripts off and with reduced motion on: all content is visible and nothing runs off the screen. `scripts/screens.py` checks this (`references/rebuild.md`, Verify).
 > - The sections, their order and the first screen match `intake.structure`.
 > - Every judgement check has its line, every link was clicked, and a real form test arrived.
+> - The report has its Craft section.
 
-Never edit `intake.json` to make a check pass. It holds the owner's answers, so only the owner changes them.
+Never edit `intake.json` to make a check pass. It holds the owner's answers, so only the owner changes them. Never edit a review score in `craft.json` either.
 
 If something cannot be checked here (no browser, no way to send the form), do not call it passed. Say in the report what the owner has to check, and call the run unfinished until then.
 
-### 9. Report
+### 10. Report
 
-Fill `assets/report-template.md` and save it as `.deslop/report.md`. Keep its headings, and always write **Removed**, **Kept** and **Needs you** in it, even when the last one only says that nothing is open: what was removed, what was kept and why, what still needs the owner, and the direction with its seed and references. Always write `.deslop/needs-you.md`, even when it only says that nothing is open. Then log the picks, so the next project avoids them:
+Fill `assets/report-template.md` and save it as `.deslop/report.md`. Keep its headings, and always write **Removed**, **Kept** and **Needs you** in it, even when the last one only says that nothing is open: what was removed, what was kept and why, what still needs the owner, the direction with its seed and references, and the craft step. Always write `.deslop/needs-you.md`, even when it only says that nothing is open. Then log the picks and the craft, so the next project avoids them:
 
-`python3 "<skill>/scripts/draw.py" commit --direction "<site>/.deslop/direction.json"`
+```
+python3 "<skill>/scripts/draw.py" commit --direction "<site>/.deslop/direction.json"
+python3 "<skill>/scripts/craft.py" commit --craft "<site>/.deslop/craft.json"
+```
 
-It refuses a direction that is not confirmed. Tell the owner the main changes, what they still need to supply, where the report is, and not to upload `.deslop/` with the site.
+The first refuses a direction that is not confirmed; the second a craft file that is not `done` with both review rounds. Tell the owner the main changes, what the craft step added, what they still need to supply, where the report is, and not to upload `.deslop/` with the site. End by saying they can say "tone it down" or "undo the craft step" at any time; do not ask it as a question.
 
 ## What to read when
 
@@ -196,7 +231,8 @@ It refuses a direction that is not confirmed. Tell the owner the main changes, w
 | Step 4 | `references/inspiration.md` |
 | Step 7, words | `references/copy.md` |
 | Step 7, look | `references/directions.md` |
-| Steps 7 and 8 | `references/rebuild.md` |
+| Step 8, and "tone it down" or "undo the craft step" afterwards | `references/craft.md` |
+| Steps 7 and 9 | `references/rebuild.md` |
 | Any report | `assets/report-template.md` |
 
-**Scripts you run:** `snapshot.py`, `content_check.py`, `slop_scan.py`, `taste.py`, `stepper.py`, `draw.py`. Each explains itself with `--help`. **Scripts they use, never run directly:** `boards.py`, `board_view.py`, `stage_base.py`, `shapes.py`. When a command rejects a JSON file, its message names the field to fix.
+**Scripts you run:** `snapshot.py`, `content_check.py`, `slop_scan.py`, `taste.py`, `stepper.py`, `draw.py`, `craft.py`, `screens.py`. Each explains itself with `--help`. **Scripts they use, never run directly:** `boards.py`, `board_view.py`, `stage_base.py`, `shapes.py`. When a command rejects a JSON file, its message names the field to fix.

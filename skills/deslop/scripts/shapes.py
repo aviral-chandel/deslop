@@ -683,3 +683,161 @@ def validate_direction(d: Any) -> List[str]:
     except Exception as exc:  # pragma: no cover
         errs.append("(file): could not be checked: %s" % exc)
     return errs
+
+
+# ----------------------------------------------------------------- craft
+
+CRAFT_STAGES = ("drawn", "done")
+CRAFT_CRITERIA = ("design", "usability", "creativity", "content")  # the Awwwards criteria, in their order of weight
+CRAFT_ROUNDS = 2         # fresh-eyes reviews of the crafted page
+CRAFT_WEAKEST = 3        # weakest spots a review names
+CRAFT_PER_AREA = 2       # details from one area, spares counted with them
+CRAFT_MIN_TRIALS = 2     # first screens built before the big idea is picked
+
+
+def _craft_option(p: str, m: Any, errs: List[str], prefix: str, keys) -> None:
+    if not _dict(p, m, errs):
+        return
+    if not (_text(m.get("id")) and m["id"].startswith(prefix)):
+        errs.append("%s.id: must be a string starting with %s" % (p, prefix))
+    for key, allowed in keys:
+        if allowed is None:
+            if not _text(m.get(key)):
+                errs.append("%s.%s: required, non-empty string" % (p, key))
+        else:
+            _oneof("%s.%s" % (p, key), m.get(key), allowed, errs)
+
+
+def _craft_move(p: str, m: Any, errs: List[str]) -> None:
+    _craft_option(p, m, errs, "move.", (("area", None), ("intensity", INTENSITIES), ("motion", MOTION_KINDS)))
+    if isinstance(m, dict):
+        _str_list(p + ".reworks", m.get("reworks"), errs)
+
+
+def _craft_built(p: str, m: Dict[str, Any], errs: List[str]) -> None:
+    """What Claude records about a detail once the build is over."""
+    built = m.get("built")
+    if not isinstance(built, bool):
+        errs.append("%s.built: required, true or false" % p)
+    elif built:
+        for key, what in (("where", "a CSS selector for where it shows"),
+                          ("tied_to", "the anchor, proof or reference it comes from"),
+                          ("differs_from_generic", "one sentence on how it differs from the copy-paste version")):
+            if not _text(m.get(key)):
+                errs.append("%s.%s: required when built is true, %s" % (p, key, what))
+    elif not _text(m.get("skipped")):
+        errs.append("%s.skipped: required when built is false, the reason it could not be built" % p)
+
+
+def _craft_round(p: str, r: Any, number: int, errs: List[str]) -> None:
+    if not _dict(p, r, errs):
+        return
+    if r.get("round") != number or not _is_int(r.get("round")):
+        errs.append("%s.round: must be %d" % (p, number))
+    for key, check, what in (("scores", lambda v: _is_num(v) and 1 <= v <= 10, "a number from 1 to 10"),
+                             ("reasons", _text, "one line of reason")):
+        given = r.get(key)
+        if not _dict("%s.%s" % (p, key), given, errs):
+            continue
+        for name in CRAFT_CRITERIA:
+            if name not in given:
+                errs.append("%s.%s.%s: required, %s" % (p, key, name, what))
+            elif not check(given[name]):
+                errs.append("%s.%s.%s: must be %s" % (p, key, name, what))
+        errs += ["%s.%s: %r is not one of %s" % (p, key, k, ", ".join(CRAFT_CRITERIA)) for k in given if k not in CRAFT_CRITERIA]
+    weakest = r.get("weakest")
+    if not (isinstance(weakest, list) and len(weakest) == CRAFT_WEAKEST and all(_text(w) for w in weakest)):
+        errs.append("%s.weakest: must be a list of the %d weakest spots, each a non-empty string" % (p, CRAFT_WEAKEST))
+
+
+def _craft_done(d: Dict[str, Any], moves: List[Any], errs: List[str]) -> None:
+    if d.get("status") != "done":
+        errs.append("status: must be \"done\" once the craft step is built and reviewed, found %r" % (d.get("status"),))
+    concepts = [c.get("id") for c in d.get("concepts") or [] if isinstance(c, dict)] if isinstance(d.get("concepts"), list) else []
+    pick = d.get("concept_pick")
+    if not isinstance(pick, dict):
+        errs.append("concept_pick: required, an object with the id of the big idea picked, the trials and the reason")
+    else:
+        if pick.get("id") not in concepts or not _text(pick.get("id")):
+            errs.append("concept_pick.id: must be one of the drawn concepts: %s" % ", ".join(map(str, concepts)))
+        trials = pick.get("trials")
+        if not (isinstance(trials, list) and len(set(map(str, trials))) >= CRAFT_MIN_TRIALS
+                and all(isinstance(t, str) and t in concepts for t in trials)):
+            errs.append("concept_pick.trials: must be a list of the %d or more drawn concepts whose first screens were built"
+                        % CRAFT_MIN_TRIALS)
+        elif pick.get("id") not in trials:
+            errs.append("concept_pick.trials: must hold concept_pick.id, the trial that was picked")
+        if not _text(pick.get("reason")):
+            errs.append("concept_pick.reason: required, why the reviewer picked it")
+    for i, m in enumerate(moves):
+        if isinstance(m, dict):
+            _craft_built("moves[%d]" % i, m, errs)
+    limits = d.get("limits")
+    count = limits.get("count") if isinstance(limits, dict) else None
+    if _is_int(count) and len(moves) < count:
+        errs.append("moves: holds %d details and the draw gave %d. Keep every drawn detail and mark it built or skipped"
+                    % (len(moves), count))
+    review = d.get("review")
+    if not isinstance(review, list) or len(review) != CRAFT_ROUNDS:
+        errs.append("review: must be a list of exactly %d review rounds" % CRAFT_ROUNDS)
+    else:
+        for i, r in enumerate(review):
+            _craft_round("review[%d]" % i, r, i + 1, errs)
+
+
+def validate_craft(d: Any, stage: str) -> List[str]:
+    """The craft file: as craft.py draw writes it (`drawn`), or as Claude leaves it once step 8 is over (`done`)."""
+    errs: List[str] = []
+    if not _top(d, errs):
+        return errs
+    try:
+        if stage not in CRAFT_STAGES:
+            return ["(stage): %r is not one of %s" % (stage, ", ".join(CRAFT_STAGES))]
+        if d.get("version") != 1 or not _is_int(d.get("version")):
+            errs.append("version: must be 1")
+        _oneof("status", d.get("status"), CRAFT_STAGES, errs)
+        _int_field("seed", d.get("seed"), errs)
+        _oneof("mode", d.get("mode"), MODES, errs)
+        limits = d.get("limits")
+        if _dict("limits", limits, errs):
+            _int_field("limits.count", limits.get("count"), errs, lo=1)
+            _int_field("limits.loud_max", limits.get("loud_max"), errs, lo=0)
+        concepts = d.get("concepts")
+        if not isinstance(concepts, list) or not concepts:
+            errs.append("concepts: required, a list of the drawn big ideas")
+        else:
+            for i, c in enumerate(concepts):
+                _craft_option("concepts[%d]" % i, c, errs, "concept.", (("family", None), ("intensity", INTENSITIES)))
+        lists = {}
+        for key in ("moves", "spares"):
+            lists[key] = d.get(key)
+            if not isinstance(lists[key], list):
+                errs.append("%s: required, must be a list" % key)
+                lists[key] = []
+            for i, m in enumerate(lists[key]):
+                _craft_move("%s[%d]" % (key, i), m, errs)
+        if not lists["moves"] and isinstance(d.get("moves"), list):
+            errs.append("moves: the draw gave no details")
+        every = [m for m in lists["moves"] + lists["spares"] if isinstance(m, dict)]
+        seen = [m.get("id") for m in every]
+        errs += ["moves: %s is listed twice" % i for i in sorted({i for i in seen if seen.count(i) > 1}, key=str)]
+        loud_max = limits.get("loud_max") if isinstance(limits, dict) else None
+        loud = sum(m.get("intensity") == "loud" for m in every)
+        if _is_int(loud_max) and loud > loud_max:
+            errs.append("moves: %d loud details with the spares; at most %d for this taste" % (loud, loud_max))
+        areas: Dict[str, int] = {}
+        for m in every:
+            areas[str(m.get("area"))] = areas.get(str(m.get("area")), 0) + 1
+        errs += ["moves: %d details from the %s area with the spares; at most %d" % (n, a, CRAFT_PER_AREA)
+                 for a, n in sorted(areas.items()) if n > CRAFT_PER_AREA]
+        _str_list("excluded_recent", d.get("excluded_recent"), errs)
+        if stage == "drawn":
+            if d.get("concept_pick") is not None and not isinstance(d.get("concept_pick"), dict):
+                errs.append("concept_pick: must be null or an object")
+            if not isinstance(d.get("review"), list):
+                errs.append("review: must be a list")
+        else:
+            _craft_done(d, lists["moves"], errs)
+    except Exception as exc:  # pragma: no cover - last-resort guard, never raise
+        errs.append("(file): could not be checked: %s" % exc)
+    return errs

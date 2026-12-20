@@ -26,6 +26,61 @@
       "colors": [
         "#d9d0bf"
       ]
+    },
+    {
+      "id": "award-loading-counter",
+      "label": "loading counter from 0 to 100",
+      "signs": "A full-screen loader with a number counting from 0 to 100 (or a bar filling) before the page shows, often ending in a curtain or wipe that uncovers the page."
+    },
+    {
+      "id": "award-trailing-cursor",
+      "label": "circle trailing the mouse",
+      "signs": "A dot or ring that follows the pointer with a lag, grows over links, often inverts the colours under it, while the system cursor is hidden."
+    },
+    {
+      "id": "award-magnetic-buttons",
+      "label": "magnetic buttons",
+      "signs": "Buttons and links that pull toward the pointer as it comes near, then spring back when it leaves."
+    },
+    {
+      "id": "award-letter-reveals",
+      "label": "every heading revealed letter by letter",
+      "signs": "Every heading split into letters or words that slide, fade or blur in one after another, usually as each heading scrolls into view."
+    },
+    {
+      "id": "award-scroll-hijack",
+      "label": "smooth scrolling that fights the wheel",
+      "signs": "Scrolling taken over by a script (Lenis, Locomotive Scroll, Smooth Scrollbar, GSAP ScrollSmoother) so the page glides with inertia and lags behind the wheel or the trackpad."
+    },
+    {
+      "id": "award-giant-footer-name",
+      "label": "giant name across the footer",
+      "signs": "The owner's or studio's name set edge to edge across the footer at an enormous size, often under a 'Let's talk' line."
+    },
+    {
+      "id": "award-grain-overlay",
+      "label": "film grain over everything",
+      "signs": "A fixed grain or noise layer over the whole page, often flickering, made with an SVG turbulence filter or a texture image."
+    },
+    {
+      "id": "award-pinned-sideways",
+      "label": "pinned sideways scroll",
+      "signs": "A section pinned in place while scrolling down moves a row of panels sideways across the screen."
+    },
+    {
+      "id": "award-image-trail",
+      "label": "trail of images behind the cursor",
+      "signs": "Pictures that appear under the pointer as it moves and fade one after another, leaving a trail across the screen."
+    },
+    {
+      "id": "award-scroll-cue",
+      "label": "scroll to explore with a bouncing arrow",
+      "signs": "'Scroll to explore' or 'Scroll down' on the first screen with a bouncing arrow, a mouse outline, or a circle of text that spins."
+    },
+    {
+      "id": "award-local-clock",
+      "label": "local clock in the header",
+      "signs": "The owner's local time and city, sometimes the weather or coordinates, ticking in the header or the footer."
     }
   ]
 }

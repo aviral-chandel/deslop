@@ -1,6 +1,6 @@
 # Rebuild
 
-How Claude rebuilds the site once the owner has confirmed a direction (GATE 2), and how it proves the result (GATE 3). Inputs: `intake.json`, `taste.json`, `direction.json`, `audit.json`, `facts-before.json`, all in `<site>/.deslop/`.
+How Claude rebuilds the site once the owner has confirmed a direction (GATE 2), and how it proves the result (GATE 3). Between the two sits step 8, the craft step (`<skill>/references/craft.md`): it starts once items 1 to 3 of Verify below have passed on the rebuilt site, run without `--craft`, and GATE 3 then runs in full on the crafted site. Inputs: `intake.json`, `taste.json`, `direction.json`, `audit.json`, `facts-before.json`, all in `<site>/.deslop/`.
 
 `<skill>` is this skill's own folder and `<site>` is the folder being rebuilt. Use both as full paths, in quotes, so that a command works from any folder and nothing is ever written inside the skill. A bare `.deslop/` below means `<site>/.deslop/`.
 
@@ -59,12 +59,23 @@ Never invent it and never put in a stand-in. Leave it out, and add one line to `
 
 `<T>` is the confirmed site type, `site_type` in `intake.json`. The run is not finished until every item passes. Never edit `intake.json` to make a check pass: it holds the owner's answers, so only the owner changes them.
 
-1. `python3 "<skill>/scripts/slop_scan.py" "<site>" --site-type <T> --locks "<site>/.deslop/intake.json" --out "<site>/.deslop/audit-after.json" --fail-on tell` exits 0. Two exceptions: a tell that is an owner override, written in `.deslop/decision-log.md` with its reason (two at most), and ME-03 when only the share image is missing and `.deslop/needs-you.md` lists it. Nothing else broken is left. Soft findings number three or fewer.
+1. `python3 "<skill>/scripts/slop_scan.py" "<site>" --site-type <T> --locks "<site>/.deslop/intake.json" --craft "<site>/.deslop/craft.json" --out "<site>/.deslop/audit-after.json" --fail-on tell` exits 0. Leave out `--craft` before step 8 and after the owner has undone the craft step. Two exceptions: a tell that is an owner override, written in `.deslop/decision-log.md` with its reason (two at most), and ME-03 when only the share image is missing and `.deslop/needs-you.md` lists it. Nothing else broken is left. Soft findings number three or fewer. With `--craft`, a finding whose ID is in the `reworks` of a built craft detail is marked `reworked` and not counted, for two distinct IDs at most; a third counts as usual. `report.md` names each reworked finding with how it differs from the generic version (`differs_from_generic` in `craft.json`).
 2. `python3 "<skill>/scripts/content_check.py" compare "<site>/.deslop/facts-before.json" "<site>" --intake "<site>/.deslop/intake.json" --audit "<site>/.deslop/audit.json" --out "<site>/.deslop/content-check.json"` exits 0. One exception: a link, email or phone that stood only in a section the owner cut (status `cut` in `intake.structure`); name each one in `report.md`, with its section. Anything else it lists as lost goes back on the site. It reads HTML files only: in a component project, also check `.deslop/facts-source.md` by hand, line by line.
 3. `python3 "<skill>/scripts/content_check.py" look "<site>/.deslop/direction.json" "<site>" --out "<site>/.deslop/look-check.json"` exits 0. It fails when the corners, shadow or gradient of the confirmed direction are nowhere in the styles. Pages left alone share those styles, so also look at the rebuilt pages themselves.
 4. The page is checked at 390, 768 and 1440 px wide.
 5. One line per judgement pattern below, by ID, saying how it was checked (write the lines into `report.md`).
 6. The sections on the page match `intake.structure`, in order, and the first screen holds what the owner asked for.
+7. `python3 "<skill>/scripts/craft.py" verify "<site>" --craft "<site>/.deslop/craft.json"` exits 0 (left out after the owner has undone the craft step). Exit 1 prints each problem as `file:line rule: say`. It fails when:
+   - `craft.json` lacks a review round or scores, or a drawn detail is neither built nor skipped with a reason (`craft-file`);
+   - `.deslop/craft-trials/` is still there (`trials-left`);
+   - an animation, or a transition that moves something, sits outside `@media (prefers-reduced-motion: no-preference)` and is not switched off inside `reduce` (`reduced-motion`);
+   - an animation repeats forever (`loops`);
+   - a scroll library is loaded (Lenis, Locomotive Scroll, Smooth Scrollbar, GSAP ScrollSmoother), or a script cancels `wheel` or `touchmove` (`scroll-hijack`);
+   - the system cursor is hidden on `html`, `body`, `*` or `:root` (`cursor-hidden`);
+   - text starts hidden in CSS (`opacity: 0`, `visibility: hidden`) with nothing that shows it when scripts are off (`hidden-without-js`);
+   - the site's own scripts are more than 30 KB larger than in `.deslop/before-craft/` (`script-growth`).
+8. In a browser at 390, 768 and 1440 px, once with scripts off and once with reduced motion on: all content is visible and nothing runs off the screen. With Chrome, Chromium or Edge on the computer, `python3 "<skill>/scripts/screens.py" "<address of each rebuilt page>" --out "<site>/.deslop/screens" --name <page name, such as home or about> --checks` checks all of this and must exit 0; give each page its own `--name` so one page's shots and `-checks.json` do not replace another's, and look at the shots it writes as well.
+9. `report.md` has its Craft section: the idea and why it won, each detail and what it is tied to, the reworked giveaways, the review scores of both rounds, and what the owner can say afterwards.
 
 ## Judgement checks
 

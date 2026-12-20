@@ -3,7 +3,7 @@
 Usage:
   python3 slop_scan.py <folder-or-file-or-url> [--site-type T] [--rules PATH]
       [--locks PATH] [--out PATH] [--inventory PATH] [--max-pages 25]
-      [--fail-on broken|tell]
+      [--craft PATH] [--fail-on broken|tell]
 
 The rules live in assets/detectors.json. Its "kinds" and "scopes" entries say exactly
 what each kind of rule matches and on which text; this script implements them.
@@ -22,6 +22,15 @@ are listed in "skipped" with a reason, and the summary line always says what was
 Exit 0 normally; 1 when --fail-on finds an unlocked finding at that tier or worse, or when
 any file was skipped for a reason other than build output (it was never checked); 2 on a
 usage or read error, including a target with nothing to scan.
+
+--craft takes a craft.json. A finding whose id is in the "reworks" of a move with
+"built": true gets "reworked": true and is left out of the summary, for the first two
+distinct such ids in finding order. The audit lists them under "reworked". Only a
+finding the reworked detail could cause on its own is excused: a tell or soft sign
+whose rule fires on one hit (threshold 1). A rule that needs several hits (MO-01
+fade-ups on five sections, CO-05 three stat boxes) fires only on the repeated
+giveaway, which one detail never makes, so it always counts. A broken finding always
+counts. craft.py verify checks the "reworks" against the library's own.
 """
 from __future__ import annotations
 
@@ -1891,9 +1900,30 @@ def _packs(site_type: str) -> Set[str]:
     return {"core"} | ({site_type} if site_type != "other" else set())
 
 
-def _audit(site: Site, rules: dict, site_type: str, locks: Optional[dict], crawl: Optional[dict]) -> dict:
+MAX_REWORKED = 2
+
+
+def _read_reworks(path: str) -> Set[str]:
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            d = json.load(fh)
+    except (OSError, ValueError) as e:
+        raise ScanError("cannot read craft %s: %s" % (path, e))
+    moves = d.get("moves") if isinstance(d, dict) else None
+    if not isinstance(moves, list):
+        raise ScanError("cannot read craft %s: moves is not a list" % path)
+    out: Set[str] = set()
+    for m in moves:
+        if isinstance(m, dict) and m.get("built") is True and isinstance(m.get("reworks"), list):
+            out.update(x for x in m["reworks"] if isinstance(x, str))
+    return out
+
+
+def _audit(site: Site, rules: dict, site_type: str, locks: Optional[dict], crawl: Optional[dict],
+           reworks: Optional[Set[str]] = None) -> dict:
     packs = _packs(site_type)
     findings = []
+    reworked: List[str] = []
     summary = {t: 0 for t in TIERS}
     for rule in rules.get("rules", []):
         if rule.get("pack") not in packs:
@@ -1905,11 +1935,16 @@ def _audit(site: Site, rules: dict, site_type: str, locks: Optional[dict], crawl
         findings.append({"id": rule["id"], "tier": rule["tier"], "category": rule.get("category", ""),
                          "title": rule.get("title", ""), "count": count, "locked": locked,
                          "evidence": _evidence(hits, note)})
+        excusable = rule["tier"] != "broken" and int(rule.get("threshold", 1)) <= 1  # see --craft in the docstring
+        if (not locked and excusable and reworks and rule["id"] in reworks and len(reworked) < MAX_REWORKED):
+            findings[-1]["reworked"] = True
+            reworked.append(rule["id"])
+            continue
         if not locked and rule["tier"] in summary:
             summary[rule["tier"]] += 1
     audit = {"target": site.target, "site_type": site_type, "pages": site.pages,
              "files": [f.rel for f in site.files], "skipped": site.skipped,
-             "summary": summary, "findings": findings}
+             "summary": summary, "reworked": reworked, "findings": findings}
     if crawl is not None:
         audit["crawl"] = crawl
     return audit
@@ -2123,6 +2158,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--out", help="write the audit here instead of printing it")
     ap.add_argument("--inventory", help="also write the inventory here")
     ap.add_argument("--max-pages", type=int, default=25)
+    ap.add_argument("--craft", help="a craft.json whose built reworks are accepted, two at most")
     ap.add_argument("--fail-on", choices=("broken", "tell"))
     args = ap.parse_args(argv)
     try:
@@ -2137,8 +2173,10 @@ def main(argv: Optional[List[str]] = None) -> int:
             locks = intake.get("locks") if isinstance(intake, dict) else None
             if locks is not None and not isinstance(locks, dict):
                 raise ScanError("locks in %s is not an object" % args.locks)
+        reworks = _read_reworks(args.craft) if args.craft else None
+
         def both(site: Site, crawl: Optional[dict]) -> Tuple[dict, Optional[dict]]:
-            return _audit(site, rules, args.site_type, locks, crawl), (_inventory(site) if args.inventory else None)
+            return _audit(site, rules, args.site_type, locks, crawl, reworks), (_inventory(site) if args.inventory else None)
         audit, inv = _with_site(args.target, args.max_pages, both)
         if args.out:
             _write_json(args.out, audit)
